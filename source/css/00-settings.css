@@ -1,147 +1,147 @@
 /* @settings
 
-name: Superhet
-id: superhet
+name: HiFi
+id: hifi
 settings:
     -
-        id: sh-h-dial
+        id: hf-h-dial
         title: Dial
         type: heading
         level: 1
         collapsed: false
     -
-        id: sh-lamp
+        id: hf-lamp
         title: Dial lamp
         description: Color of the lamp behind the tab window. It also sets the accent color, unless you pick your own accent in Appearance.
         type: class-select
         allowEmpty: false
-        default: sh-lamp-warm
+        default: hf-lamp-warm
         options:
             -
                 label: Warm (orange and green)
-                value: sh-lamp-warm
+                value: hf-lamp-warm
             -
                 label: Green
-                value: sh-lamp-green
+                value: hf-lamp-green
             -
                 label: White
-                value: sh-lamp-white
+                value: hf-lamp-white
     -
-        id: sh-one-band
+        id: hf-one-band
         title: One color for all tabs
         description: Off, notes are the first color and everything else (canvas, bases, graph, PDF) is the second.
         type: class-toggle
         default: false
     -
-        id: sh-no-ticks
+        id: hf-no-ticks
         title: Hide the scale marks
         description: Takes the fine tick marks out of the tab window.
         type: class-toggle
         default: false
     -
-        id: sh-h-cabinet
+        id: hf-h-cabinet
         title: Cabinet
         type: heading
         level: 1
         collapsed: false
     -
-        id: sh-wood
+        id: hf-wood
         title: Wood
         type: class-select
         allowEmpty: false
-        default: sh-wood-walnut
+        default: hf-wood-walnut
         options:
             -
                 label: Walnut
-                value: sh-wood-walnut
+                value: hf-wood-walnut
             -
                 label: Teak
-                value: sh-wood-teak
+                value: hf-wood-teak
             -
                 label: Rosewood
-                value: sh-wood-rosewood
+                value: hf-wood-rosewood
     -
-        id: sh-sides
+        id: hf-sides
         title: Wood sides
         description: Wide puts the ribbon on the wood.
         type: class-select
         allowEmpty: false
-        default: sh-sides-slim
+        default: hf-sides-slim
         options:
             -
                 label: Slim
-                value: sh-sides-slim
+                value: hf-sides-slim
             -
                 label: Wide
-                value: sh-sides-wide
+                value: hf-sides-wide
             -
                 label: None
-                value: sh-sides-none
+                value: hf-sides-none
     -
-        id: sh-no-grain
+        id: hf-no-grain
         title: Plain metal
         description: Turns off the brushed grain on the metal.
         type: class-toggle
         default: false
     -
-        id: sh-h-notes
+        id: hf-h-notes
         title: Notes
         type: heading
         level: 1
         collapsed: false
     -
-        id: sh-heads
+        id: hf-heads
         title: Headings
         type: class-select
         allowEmpty: false
-        default: sh-heads-wide
+        default: hf-heads-wide
         options:
             -
                 label: Wide, like the front panel lettering
-                value: sh-heads-wide
+                value: hf-heads-wide
             -
                 label: Same font as the note
-                value: sh-heads-plain
+                value: hf-heads-plain
     -
-        id: sh-no-caps
+        id: hf-no-caps
         title: Keep my own capitals
         description: Off, small labels such as the note path and property names are shown in capitals. Your text is never changed.
         type: class-toggle
         default: false
     -
-        id: sh-light-code
+        id: hf-light-code
         title: Light code blocks in light mode
         type: class-toggle
         default: false
     -
-        id: sh-h-plugins
+        id: hf-h-plugins
         title: Plugins
         description: Turn one on to give that plugin back its own look.
         type: heading
         level: 1
         collapsed: true
     -
-        id: sh-own-nn
+        id: hf-own-nn
         title: Leave Notebook Navigator as it is
         type: class-toggle
         default: false
     -
-        id: sh-own-fta
+        id: hf-own-fta
         title: Leave File Tree Alternative as it is
         type: class-toggle
         default: false
     -
-        id: sh-own-toc
+        id: hf-own-toc
         title: Leave Floating TOC as it is
         type: class-toggle
         default: false
     -
-        id: sh-own-omni
+        id: hf-own-omni
         title: Leave Omnisearch as it is
         type: class-toggle
         default: false
     -
-        id: sh-own-pp
+        id: hf-own-pp
         title: Leave Pretty Properties pills as they are
         type: class-toggle
         default: false

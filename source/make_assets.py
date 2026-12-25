@@ -43,6 +43,6 @@ def rename(path,new):
         elif r.nameID in(3,6): f['name'].setName(new.replace(' ',''),r.nameID,r.platformID,r.platEncID,r.langID)
         elif r.nameID in(7,8,9,10,11,12,25): f['name'].removeNames(nameID=r.nameID)
     f.save(path)
-rename('/tmp/mona.ttf','Superhet Sans'); rename('/tmp/sofia.ttf','Superhet Dial')
+rename('/tmp/mona.ttf','HiFi Sans'); rename('/tmp/sofia.ttf','HiFi Dial')
 for n in('mona','sofia'):
     subprocess.run(['pyftsubset',f'/tmp/{n}.ttf','--unicodes='+U,'--flavor=woff2','--name-IDs=*','--layout-features=kern,liga,tnum,locl,mark,ccmp','--output-file='+out+'/'+{'mona':'sans','sofia':'dial'}[n]+'.woff2'],check=True)

@@ -1,65 +1,65 @@
 /* ---------- 1. Fonts and material tiles ---------- */
-@font-face { font-family: "Superhet Sans"; src: url("@asset(sans.woff2)") format("woff2"); font-weight: 400 700; font-stretch: 100% 125%; font-display: swap; }
-@font-face { font-family: "Superhet Dial"; src: url("@asset(dial.woff2)") format("woff2"); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: "HiFi Sans"; src: url("@asset(sans.woff2)") format("woff2"); font-weight: 400 700; font-stretch: 100% 125%; font-display: swap; }
+@font-face { font-family: "HiFi Dial"; src: url("@asset(dial.woff2)") format("woff2"); font-weight: 500 700; font-display: swap; }
 
 /* ---------- 2. The parts ---------- */
 body {
-  --sh-metal-tile: url("@asset(metal.webp)");
-  --sh-wood-tile: url("@asset(wood.webp)");
-  --sh-font-panel: "Superhet Sans", var(--font-interface);
-  --sh-font-dial: "Superhet Dial", "Superhet Sans", var(--font-interface);
-  --font-interface-theme: "Superhet Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --hf-metal-tile: url("@asset(metal.webp)");
+  --hf-wood-tile: url("@asset(wood.webp)");
+  --hf-font-panel: "HiFi Sans", var(--font-interface);
+  --hf-font-dial: "HiFi Dial", "HiFi Sans", var(--font-interface);
+  --font-interface-theme: "HiFi Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-text-theme: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-monospace-theme: "Source Code Pro", ui-monospace, monospace;
 
   /* cabinet */
-  --sh-side: 14px;
-  --sh-plinth: 38px;
-  --sh-wood: #5f3b24;
+  --hf-side: 14px;
+  --hf-plinth: 38px;
+  --hf-wood: #5f3b24;
 
   /* black control panel and dial glass: the same in both modes, as on the tuner */
-  --sh-black: #1b1a18;
-  --sh-glass: #151412;
-  --sh-print: #ece8df;          /* white lettering on black */
-  --sh-print-2: #b3aea3;
-  --sh-print-3: #8d887e;
-  --sh-red: #ff6a52;
-  --sh-ink-red: #b3261a;
+  --hf-black: #1b1a18;
+  --hf-glass: #151412;
+  --hf-print: #ece8df;          /* white lettering on black */
+  --hf-print-2: #b3aea3;
+  --hf-print-3: #8d887e;
+  --hf-red: #ff6a52;
+  --hf-ink-red: #b3261a;
 }
-body.sh-wood-teak { --sh-wood: #a4693c; --sh-wood-blend: soft-light; }
-body.sh-wood-rosewood { --sh-wood: #532a22; }
-body.sh-sides-none, body.is-mobile { --sh-side: 0px; }
+body.hf-wood-teak { --hf-wood: #a4693c; --hf-wood-blend: soft-light; }
+body.hf-wood-rosewood { --hf-wood: #532a22; }
+body.hf-sides-none, body.is-mobile { --hf-side: 0px; }
 
 /* the lamp: hue of band 1 is Obsidian's own accent, so a custom accent in Appearance still wins */
 .theme-dark, .theme-light { --accent-h: 31; --accent-s: 92%; --accent-l: 62%; }
-.theme-dark.sh-lamp-green, .theme-light.sh-lamp-green { --accent-h: 142; --accent-s: 62%; --accent-l: 60%; }
-.theme-dark.sh-lamp-white, .theme-light.sh-lamp-white { --accent-h: 36; --accent-s: 62%; --accent-l: 78%; }
+.theme-dark.hf-lamp-green, .theme-light.hf-lamp-green { --accent-h: 142; --accent-s: 62%; --accent-l: 60%; }
+.theme-dark.hf-lamp-white, .theme-light.hf-lamp-white { --accent-h: 36; --accent-s: 62%; --accent-l: 78%; }
 body {
-  --sh-fm: hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 58%));
-  --sh-am: #86d063;
-  --sh-glow: hsla(var(--accent-h), 95%, 60%, .0);
-  --sh-rim: rgba(255, 255, 255, .16);
+  --hf-fm: hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 58%));
+  --hf-am: #86d063;
+  --hf-glow: hsla(var(--accent-h), 95%, 60%, .0);
+  --hf-rim: rgba(255, 255, 255, .16);
 }
-body.sh-lamp-green { --sh-am: #5fd8b4; }
-body.sh-lamp-white { --sh-am: #c5dfb6; }
+body.hf-lamp-green { --hf-am: #5fd8b4; }
+body.hf-lamp-white { --hf-am: #c5dfb6; }
 
 /* ---------- 3. Daylight: lamp off, metal bright ---------- */
 .theme-light {
-  --sh-face: #d7d6d2;
-  --sh-face-2: #cccbc6;
-  --sh-face-solid: #dddcd8;
-  --sh-face-hi: #f5f4f1;
-  --sh-groove: rgba(25, 23, 20, .34);
-  --sh-groove-hi: rgba(255, 255, 255, .75);
-  --sh-page: #f1f0ec;
-  --sh-ink: #1d1b18;
-  --sh-ink-2: #514e48;
-  --sh-ink-3: #66625a;
-  --sh-accent-ink: hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 29%));
-  --sh-accent-ink-2: hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 22%));
-  --sh-green-ink: #2f6a1f;
-  --sh-metal-alpha: .8;
-  --sh-sheen: rgba(255, 255, 255, .34);
+  --hf-face: #d7d6d2;
+  --hf-face-2: #cccbc6;
+  --hf-face-solid: #dddcd8;
+  --hf-face-hi: #f5f4f1;
+  --hf-groove: rgba(25, 23, 20, .34);
+  --hf-groove-hi: rgba(255, 255, 255, .75);
+  --hf-page: #f1f0ec;
+  --hf-ink: #1d1b18;
+  --hf-ink-2: #514e48;
+  --hf-ink-3: #66625a;
+  --hf-accent-ink: hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 29%));
+  --hf-accent-ink-2: hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 22%));
+  --hf-green-ink: #2f6a1f;
+  --hf-metal-alpha: .8;
+  --hf-sheen: rgba(255, 255, 255, .34);
   --color-red: #b3261a; --color-orange: #a14c05; --color-yellow: #7d5f00; --color-green: #2f6a1f;
   --color-cyan: #1c6660; --color-blue: #2f5673; --color-purple: #644a72; --color-pink: #94364c;
   --color-red-rgb: 179, 38, 26; --color-orange-rgb: 161, 76, 5; --color-yellow-rgb: 125, 95, 0; --color-green-rgb: 47, 106, 31;
@@ -75,23 +75,23 @@ body.sh-lamp-white { --sh-am: #c5dfb6; }
 }
 /* ---------- 4. Evening: lamp on, metal dim ---------- */
 .theme-dark {
-  --sh-face: #2d2c2a;
-  --sh-face-2: #262523;
-  --sh-face-solid: #302f2d;
-  --sh-face-hi: #45433f;
-  --sh-groove: rgba(0, 0, 0, .62);
-  --sh-groove-hi: rgba(255, 255, 255, .07);
-  --sh-page: #171614;
-  --sh-ink: #e8e3d9;
-  --sh-ink-2: #b1aba0;
-  --sh-ink-3: #918b80;
-  --sh-accent-ink: var(--sh-fm);
-  --sh-accent-ink-2: hsl(var(--accent-h), var(--accent-s), max(calc(var(--accent-l) + 12%), 70%));
-  --sh-green-ink: var(--sh-am);
-  --sh-metal-alpha: .42;
-  --sh-sheen: rgba(255, 244, 225, .035);
-  --sh-glow: hsla(var(--accent-h), 95%, 58%, .55);
-  --sh-rim: hsla(var(--accent-h), 80%, 74%, .42);
+  --hf-face: #2d2c2a;
+  --hf-face-2: #262523;
+  --hf-face-solid: #302f2d;
+  --hf-face-hi: #45433f;
+  --hf-groove: rgba(0, 0, 0, .62);
+  --hf-groove-hi: rgba(255, 255, 255, .07);
+  --hf-page: #171614;
+  --hf-ink: #e8e3d9;
+  --hf-ink-2: #b1aba0;
+  --hf-ink-3: #918b80;
+  --hf-accent-ink: var(--hf-fm);
+  --hf-accent-ink-2: hsl(var(--accent-h), var(--accent-s), max(calc(var(--accent-l) + 12%), 70%));
+  --hf-green-ink: var(--hf-am);
+  --hf-metal-alpha: .42;
+  --hf-sheen: rgba(255, 244, 225, .035);
+  --hf-glow: hsla(var(--accent-h), 95%, 58%, .55);
+  --hf-rim: hsla(var(--accent-h), 80%, 74%, .42);
   --color-red: #ff7a64; --color-orange: #f2a24a; --color-yellow: #e6c65c; --color-green: #86d063;
   --color-cyan: #74c7b8; --color-blue: #8fb6cf; --color-purple: #c0a1cb; --color-pink: #e6939f;
   --color-red-rgb: 255, 122, 100; --color-orange-rgb: 242, 162, 74; --color-yellow-rgb: 230, 198, 92; --color-green-rgb: 134, 208, 99;
@@ -127,40 +127,40 @@ body.sh-lamp-white { --sh-am: #c5dfb6; }
   --search-input-corner-shape: round;
   --vault-profile-radius: 2px;
   --corner-shape: round;   /* macOS builds of Obsidian use a softer corner; these parts are cut square or truly round */
-  --background-primary: var(--sh-page);
+  --background-primary: var(--hf-page);
   --background-primary-alt: var(--color-base-10);
-  --background-secondary: var(--sh-face);
-  --background-secondary-alt: var(--sh-face-2);
+  --background-secondary: var(--hf-face);
+  --background-secondary-alt: var(--hf-face-2);
   --background-modifier-border: var(--color-base-30);
   --background-modifier-border-hover: var(--color-base-35);
-  --background-modifier-border-focus: var(--sh-accent-ink);
-  --background-modifier-hover: color-mix(in srgb, var(--sh-ink) 9%, transparent);
-  --background-modifier-active-hover: color-mix(in srgb, var(--sh-ink) 14%, transparent);
+  --background-modifier-border-focus: var(--hf-accent-ink);
+  --background-modifier-hover: color-mix(in srgb, var(--hf-ink) 9%, transparent);
+  --background-modifier-active-hover: color-mix(in srgb, var(--hf-ink) 14%, transparent);
   --background-modifier-form-field: var(--color-base-05);
-  --background-modifier-message: var(--sh-black);
-  --text-normal: var(--sh-ink);
-  --text-muted: var(--sh-ink-2);
-  --text-faint: var(--sh-ink-3);
-  --text-accent: var(--sh-accent-ink);
-  --text-accent-hover: var(--sh-accent-ink-2);
+  --background-modifier-message: var(--hf-black);
+  --text-normal: var(--hf-ink);
+  --text-muted: var(--hf-ink-2);
+  --text-faint: var(--hf-ink-3);
+  --text-accent: var(--hf-accent-ink);
+  --text-accent-hover: var(--hf-accent-ink-2);
   --text-error: var(--color-red);
-  --interactive-accent: var(--sh-accent-ink);
-  --interactive-accent-hover: var(--sh-accent-ink-2);
+  --interactive-accent: var(--hf-accent-ink);
+  --interactive-accent-hover: var(--hf-accent-ink-2);
   --interactive-normal: var(--color-base-20);
   --interactive-hover: var(--color-base-25);
-  --text-selection: color-mix(in srgb, var(--sh-fm) 34%, transparent);
-  --highlight-background: color-mix(in srgb, var(--sh-fm) 38%, transparent);
-  --text-highlight-bg: color-mix(in srgb, var(--sh-fm) 38%, transparent);
-  --icon-color: var(--sh-ink-2);
-  --icon-color-hover: var(--sh-ink);
-  --icon-color-focused: var(--sh-ink);
-  --icon-color-active: var(--sh-accent-ink);
+  --text-selection: color-mix(in srgb, var(--hf-fm) 34%, transparent);
+  --highlight-background: color-mix(in srgb, var(--hf-fm) 38%, transparent);
+  --text-highlight-bg: color-mix(in srgb, var(--hf-fm) 38%, transparent);
+  --icon-color: var(--hf-ink-2);
+  --icon-color-hover: var(--hf-ink);
+  --icon-color-focused: var(--hf-ink);
+  --icon-color-active: var(--hf-accent-ink);
   --icon-opacity: 1;
   --icon-s-stroke-width: 1.75px;
   --icon-m-stroke-width: 1.75px;
-  --caret-color: var(--sh-accent-ink);
-  --divider-color: var(--sh-groove);
-  --divider-color-hover: var(--sh-accent-ink);
+  --caret-color: var(--hf-accent-ink);
+  --divider-color: var(--hf-groove);
+  --divider-color-hover: var(--hf-accent-ink);
 
   --titlebar-background: transparent;
   --titlebar-background-focused: transparent;
@@ -182,33 +182,33 @@ body.sh-lamp-white { --sh-am: #c5dfb6; }
 
   --nav-item-size: 13px;
   --nav-item-radius: 2px;
-  --nav-item-color: var(--sh-ink-2);
-  --nav-item-color-hover: var(--sh-ink);
+  --nav-item-color: var(--hf-ink-2);
+  --nav-item-color-hover: var(--hf-ink);
   --nav-item-background-hover: var(--background-modifier-hover);
-  --nav-item-color-active: var(--sh-ink);
+  --nav-item-color-active: var(--hf-ink);
   --nav-item-background-active: var(--background-modifier-active-hover);
-  --nav-item-background-selected: color-mix(in srgb, var(--sh-fm) 26%, transparent);
+  --nav-item-background-selected: color-mix(in srgb, var(--hf-fm) 26%, transparent);
   --nav-item-weight-active: 500;
   --nav-heading-weight: 600;
-  --nav-heading-color: var(--sh-ink);
-  --nav-collapse-icon-color: var(--sh-ink-3);
-  --nav-collapse-icon-color-collapsed: var(--sh-ink-2);
-  --nav-indentation-guide-color: color-mix(in srgb, var(--sh-ink) 22%, transparent);
+  --nav-heading-color: var(--hf-ink);
+  --nav-collapse-icon-color: var(--hf-ink-3);
+  --nav-collapse-icon-color-collapsed: var(--hf-ink-2);
+  --nav-indentation-guide-color: color-mix(in srgb, var(--hf-ink) 22%, transparent);
 
-  --link-color: var(--sh-accent-ink);
-  --link-color-hover: var(--sh-accent-ink-2);
+  --link-color: var(--hf-accent-ink);
+  --link-color-hover: var(--hf-accent-ink-2);
   --link-decoration-thickness: 1px;
-  --link-external-color: var(--sh-accent-ink);
-  --link-external-color-hover: var(--sh-accent-ink-2);
-  --link-unresolved-color: var(--sh-ink-2);
+  --link-external-color: var(--hf-accent-ink);
+  --link-external-color-hover: var(--hf-accent-ink-2);
+  --link-unresolved-color: var(--hf-ink-2);
   --link-unresolved-opacity: 1;
   --link-unresolved-decoration-style: dashed;
-  --link-unresolved-decoration-color: var(--sh-ink-3);
+  --link-unresolved-decoration-color: var(--hf-ink-3);
 
-  --tag-color: var(--sh-green-ink);
-  --tag-color-hover: var(--sh-green-ink);
-  --tag-background: color-mix(in srgb, var(--sh-green-ink) 11%, transparent);
-  --tag-background-hover: color-mix(in srgb, var(--sh-green-ink) 20%, transparent);
+  --tag-color: var(--hf-green-ink);
+  --tag-color-hover: var(--hf-green-ink);
+  --tag-background: color-mix(in srgb, var(--hf-green-ink) 11%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--hf-green-ink) 20%, transparent);
   --tag-padding-x: .5em;
   --tag-padding-y: .16em;
 
@@ -217,20 +217,20 @@ body.sh-lamp-white { --sh-am: #c5dfb6; }
   --h1-letter-spacing: 0; --h2-letter-spacing: 0; --h3-letter-spacing: 0;
   --bold-modifier: 250;
 
-  --list-marker-color: var(--sh-ink-3);
-  --blockquote-border-color: var(--sh-ink);
+  --list-marker-color: var(--hf-ink-3);
+  --blockquote-border-color: var(--hf-ink);
   --blockquote-border-thickness: 2px;
-  --blockquote-color: var(--sh-ink-2);
+  --blockquote-color: var(--hf-ink-2);
 
   --code-background: var(--color-base-10);
-  --code-normal: var(--sh-ink);
-  --code-comment: var(--sh-ink-3);
+  --code-normal: var(--hf-ink);
+  --code-comment: var(--hf-ink-3);
   --code-function: var(--color-orange);
   --code-important: var(--color-red);
   --code-keyword: var(--color-orange);
-  --code-operator: var(--sh-ink-2);
+  --code-operator: var(--hf-ink-2);
   --code-property: var(--color-blue);
-  --code-punctuation: var(--sh-ink-2);
+  --code-punctuation: var(--hf-ink-2);
   --code-string: var(--color-green);
   --code-tag: var(--color-red);
   --code-value: var(--color-purple);
@@ -239,38 +239,38 @@ body.sh-lamp-white { --sh-am: #c5dfb6; }
   --table-header-weight: 600;
   --checkbox-radius: 50%;
   --checkbox-size: 17px;
-  --checklist-done-color: var(--sh-ink-3);
+  --checklist-done-color: var(--hf-ink-3);
 
-  --menu-background: var(--sh-black);
+  --menu-background: var(--hf-black);
   --menu-border-color: #000;
-  --modal-background: var(--sh-page);
-  --modal-border-color: var(--sh-groove);
+  --modal-background: var(--hf-page);
+  --modal-border-color: var(--hf-groove);
   --modal-radius: 4px;
-  --prompt-background: var(--sh-glass);
+  --prompt-background: var(--hf-glass);
   --prompt-border-color: #000;
   --setting-items-background: var(--color-base-10);
   --setting-items-radius: 3px;
-  --tooltip-color: var(--sh-print);
-  --notice-color: var(--sh-print);
+  --tooltip-color: var(--hf-print);
+  --notice-color: var(--hf-print);
   --tooltip-radius: 2px;
-  --graph-text: var(--sh-print);
+  --graph-text: var(--hf-print);
   --graph-line: #55514a;
-  --graph-node: var(--sh-fm);
+  --graph-node: var(--hf-fm);
   --graph-node-unresolved: #7d776c;
   --graph-node-focused: #ffffff;
-  --graph-node-tag: var(--sh-am);
-  --graph-node-attachment: var(--sh-red);
+  --graph-node-tag: var(--hf-am);
+  --graph-node-attachment: var(--hf-red);
   --canvas-dot-pattern: var(--color-base-35);
-  --vault-profile-color: var(--sh-print);
+  --vault-profile-color: var(--hf-print);
   --vault-profile-color-hover: #fff;
-  --metadata-label-text-color: var(--sh-ink-2);
+  --metadata-label-text-color: var(--hf-ink-2);
   --metadata-label-font-size: 11px;
   --metadata-label-width: 11em;
   --metadata-property-box-shadow-hover: none;
   --metadata-divider-color: var(--color-base-30);
-  --pill-color: var(--sh-ink);
-  --pill-background: color-mix(in srgb, var(--sh-ink) 8%, transparent);
+  --pill-color: var(--hf-ink);
+  --pill-background: color-mix(in srgb, var(--hf-ink) 8%, transparent);
   --pill-border-color: transparent;
-  --pill-border-color-hover: var(--sh-ink-3);
+  --pill-border-color-hover: var(--hf-ink-3);
   --interactive-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
 }
