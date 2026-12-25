@@ -1,0 +1,204 @@
+/* ---------- 6. The front panel: one sheet of metal behind everything ---------- */
+body:not(.is-mobile), body:not(.is-mobile).is-translucent {
+  background-color: var(--sh-face);
+}
+body:not(.is-mobile) > .app-container { position: relative; padding-inline: var(--sh-side); isolation: isolate; }
+body:not(.is-mobile) > .app-container > .horizontal-main-container > .workspace {
+  background-color: var(--sh-face);
+  position: relative;
+}
+/* the grain sits in its own layer so its strength can differ between light and dark */
+body:not(.is-mobile):not(.sh-no-grain) > .app-container > .horizontal-main-container > .workspace::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--sh-metal-tile) 0 0 / 256px 128px; opacity: var(--sh-metal-alpha);
+}
+/* light falls down the panel */
+body:not(.is-mobile) > .app-container > .horizontal-main-container > .workspace { background-image: linear-gradient(105deg, var(--sh-sheen) 0, transparent 26%, var(--sh-sheen) 52%, transparent 80%); }
+/* z-index alone is enough for flex children. Never position the ribbon: Obsidian pins its sidebar button to the window's top through it */
+body:not(.is-mobile) .workspace > * { z-index: 1; }
+body:not(.is-mobile) .workspace > .workspace-ribbon { z-index: var(--layer-sidedock); }
+body:not(.is-mobile) :is(.workspace-split, .mod-left-split .workspace-tabs .workspace-leaf, .mod-right-split .workspace-tabs .workspace-leaf, .workspace-split.mod-root, .mod-root .workspace-tabs .workspace-leaf) {
+  background-color: transparent;
+}
+body:not(.is-mobile) .workspace-split.mod-root .view-content { background-color: var(--sh-page); }
+
+/* wood sides, proud of the metal: they throw a shadow on it */
+body:not(.is-mobile):not(.sh-sides-none) > .app-container::before,
+body:not(.is-mobile):not(.sh-sides-none) > .app-container::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: var(--sh-side); z-index: 11; pointer-events: none;
+  background-color: var(--sh-wood);
+  background-image: linear-gradient(90deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.35)), var(--sh-wood-tile);
+  background-size: 100% 100%, 64px 512px;
+  background-blend-mode: normal, var(--sh-wood-blend, overlay);
+}
+body:not(.is-mobile) > .app-container::before { inset-inline-start: 0; box-shadow: 1px 0 0 rgba(0,0,0,.55), 3px 0 6px rgba(0,0,0,.28); }
+body:not(.is-mobile) > .app-container::after { inset-inline-end: 0; box-shadow: -1px 0 0 rgba(0,0,0,.55), -3px 0 6px rgba(0,0,0,.28); }
+.theme-dark:not(.is-mobile) > .app-container::before, .theme-dark:not(.is-mobile) > .app-container::after { filter: brightness(.72); }
+
+/* wide: the ribbon stands on the wood, so the wood goes under the workspace and the metal starts after it */
+body.sh-sides-wide:not(.is-mobile).show-ribbon > .app-container { background-color: var(--sh-face); }
+body.sh-sides-wide:not(.is-mobile).show-ribbon > .app-container::before { width: calc(var(--sh-side) + var(--ribbon-width)); z-index: -1; }
+body.sh-sides-wide:not(.is-mobile).show-ribbon > .app-container > .horizontal-main-container > .workspace { background: none; }
+body.sh-sides-wide:not(.is-mobile).show-ribbon > .app-container > .horizontal-main-container > .workspace::before,
+body.sh-sides-wide:not(.is-mobile).show-ribbon > .app-container > .horizontal-main-container > .workspace::after { inset-inline-start: var(--ribbon-width); }
+body.sh-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary { --icon-color: #f1e5d3; --icon-color-hover: #fff; --background-modifier-hover: rgba(0,0,0,.3); }
+body.sh-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary svg { filter: drop-shadow(0 1px 1px rgba(0,0,0,.7)); }
+/* macOS puts its window buttons across that corner, so there the wood starts under the top bar */
+body.mod-macos.is-hidden-frameless.sh-sides-wide.show-ribbon:not(.is-mobile, .is-fullscreen) > .app-container::before { top: var(--header-height); }
+
+/* black control panel along the bottom, under every column */
+body:not(.is-mobile):has(> .app-container > .status-bar) > .app-container { --sh-foot: var(--sh-plinth); }
+body:not(.is-mobile) > .app-container > .horizontal-main-container > .workspace::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: 0; height: var(--sh-foot, 0px); z-index: 0; pointer-events: none;
+  background: var(--sh-black); box-shadow: 0 -1px 0 var(--sh-groove), 0 -2px 0 var(--sh-groove-hi), inset 0 6px 8px -6px #000;
+}
+body:not(.is-mobile) .workspace > :is(.workspace-ribbon, .mod-root, .mod-right-split) { padding-bottom: var(--sh-foot, 0px); }
+body:not(.is-mobile) .workspace > .mod-left-split:not(:has(> .workspace-sidedock-vault-profile)) { padding-bottom: var(--sh-foot, 0px); }
+
+body:not(.is-mobile) .status-bar {
+  position: absolute; inset-inline: var(--sh-side); bottom: 0; height: var(--sh-plinth); width: auto;
+  z-index: 0; background: transparent; border: 0; border-radius: 0; padding: 0 10px; align-items: center; justify-content: flex-end; gap: 2px;
+  color: var(--sh-print-2); font-size: 11px; font-weight: 500; font-stretch: 112%; letter-spacing: .02em;
+  pointer-events: none;
+}
+body:not(.is-mobile) .status-bar-item { pointer-events: auto; padding: 4px 8px; min-height: 20px; }
+body:not(.is-mobile) .status-bar-item + .status-bar-item:not(:empty) { box-shadow: -1px 0 0 rgba(255,255,255,.17); border-radius: 0; }
+body:not(.is-mobile) .status-bar :is(.status-bar-item.mod-clickable:hover, .status-bar-item.plugin-editor-status:hover, .status-bar-item.plugin-sync:hover) { background: rgba(255,255,255,.1); color: #fff; }
+body:not(.is-mobile) .status-bar { --icon-color: var(--sh-print-2); --text-normal: var(--sh-print); --text-muted: var(--sh-print-2); --text-faint: var(--sh-print-3); }
+body:not(.is-mobile) .status-bar .sync-status-icon.mod-success { color: var(--sh-am); }
+
+/* vault name, help and settings sit on the same black panel */
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  @glass;
+  height: var(--sh-plinth); min-height: var(--sh-plinth); box-sizing: border-box; padding: 0 8px; margin: 0; border: 0; overflow: hidden;
+  background: transparent; align-items: center; flex: 0 0 auto;
+}
+body:not(.is-mobile):not(:has(> .app-container > .status-bar)) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile { background: var(--sh-black); }
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher { min-width: 0; padding: 5px 6px; border-radius: 2px; }
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-name { font-stretch: 118%; font-weight: 500; font-size: 12px; letter-spacing: .03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-actions { flex: 0 0 auto; padding-inline-start: 8px; border-inline-start: 1px solid rgba(255,255,255,.28); }
+/* status items may run under the left sidebar in a narrow window: the panel there stays solid */
+body:not(.is-mobile) .workspace > .mod-left-split:not(.is-sidedock-collapsed) > .workspace-sidedock-vault-profile { background: var(--sh-black); }
+
+/* ---------- 7. Window frame ---------- */
+/* Linux and Windows: the buttons keep Obsidian's reserved 126px, moved in by the wood; Close still reaches the window corner */
+body:is(.mod-linux, .mod-windows).is-hidden-frameless:not(.is-fullscreen) .titlebar-button-container.mod-right { background: transparent; color: var(--sh-ink-2); }
+body:is(.mod-linux, .mod-windows).is-hidden-frameless:not(.is-fullscreen) .titlebar-button.mod-close { padding-inline-end: calc(16px + var(--sh-side)); }
+body:is(.mod-linux, .mod-windows) .titlebar-button:hover { background: var(--background-modifier-hover); color: var(--sh-ink); }
+body:is(.mod-linux, .mod-windows) .titlebar-button.mod-close:hover { background: var(--color-red); color: #fff; }
+/* macOS: Obsidian reads --traffic-lights-offset-x to place its three buttons; moved in by the wood, with room kept for them */
+body.mod-macos:not(.is-fullscreen):not(.is-popout-modal) { --traffic-lights-offset-x: 62px; }
+body.mod-macos.sh-sides-none:not(.is-fullscreen):not(.is-popout-modal) { --traffic-lights-offset-x: 40px; }
+body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile) .sidebar-toggle-button.mod-right { inset-inline-end: calc(var(--frame-right-space) + var(--sh-side)); background: transparent; }
+body.is-frameless:not(.is-hidden-frameless) .titlebar { background-color: var(--sh-face); color: var(--sh-ink-2); }
+
+/* ribbon and its top corner are the same metal; one engraved line parts them from the sidebar */
+.workspace-ribbon.mod-primary::before { border-bottom: 0; }
+body:not(.is-mobile) .workspace-ribbon.mod-primary, body:not(.is-mobile) .workspace-ribbon.mod-primary.is-collapsed {
+  border-inline-end: 0; transition: none;
+  background: linear-gradient(90deg, var(--sh-groove) 50%, var(--sh-groove-hi) 50%) right 0 top 0 / 2px calc(100% - var(--sh-foot, 0px)) no-repeat;
+}
+body:not(.is-mobile) .workspace-ribbon.mod-primary::before { background: linear-gradient(90deg, var(--sh-groove) 50%, var(--sh-groove-hi) 50%) right 0 top 0 / 2px 100% no-repeat; }
+body.sh-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary, body.sh-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary::before { background: none; }
+.side-dock-actions { gap: 2px; }
+
+body.mod-macos.is-hidden-frameless:not(.is-fullscreen) .workspace-ribbon.mod-primary::before { background: none; }
+
+/* pane dividers: a cut line with a bright lower edge */
+body:not(.is-mobile) .workspace-leaf-resize-handle { border-color: var(--sh-groove); }
+body:not(.is-mobile) .mod-left-split > .workspace-leaf-resize-handle { box-shadow: 1px 0 0 var(--sh-groove-hi); }
+body:not(.is-mobile) .mod-right-split > .workspace-leaf-resize-handle { box-shadow: inset 2px 0 0 -1px var(--sh-groove-hi); }
+body:not(.is-mobile) .workspace > :is(.mod-left-split, .mod-right-split) > .workspace-leaf-resize-handle { bottom: var(--sh-foot, 0px); height: calc(100% - var(--sh-foot, 0px)); }
+
+/* ---------- 8. The tuning window: tabs on a dial scale ---------- */
+.mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
+  --sh-tick: rgba(236, 232, 223, .62);
+  flex: 1 1 auto; margin: 5px 0 4px; padding: 0; overflow: hidden; border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, var(--sh-tick) 0 1.5px, transparent 1.5px 6px) 4px 3px / calc(100% - 8px) 4px no-repeat,
+    var(--sh-glass);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.7), 0 0 0 2px var(--sh-face-hi), inset 0 2px 5px #000;
+}
+.theme-dark .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
+  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--sh-rim), 0 0 9px -1px hsla(var(--accent-h), 90%, 60%, .22), inset 0 2px 5px #000;
+}
+body.sh-no-ticks .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner { background: var(--sh-glass); }
+.mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-spacer { flex: 0 0 0; }
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  --sh-band: var(--sh-am);
+  --tab-text-color: var(--sh-band); --tab-text-color-focused: var(--sh-band); --tab-text-color-active: var(--sh-band);
+  --tab-text-color-focused-active: var(--sh-band); --tab-text-color-focused-active-current: var(--sh-band); --tab-text-color-focused-highlighted: #fff;
+  --icon-color: var(--sh-band); --icon-color-hover: var(--sh-band); --background-modifier-hover: rgba(255,255,255,.16); --background-modifier-active-hover: rgba(255,255,255,.16);
+  padding: 0; max-width: 260px; border-radius: 0; background: transparent; box-shadow: none; --text-accent: var(--sh-band);
+}
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:is([data-type="markdown"], [data-type="empty"]),
+body.sh-one-band .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header { --sh-band: var(--sh-fm); }
+/* the station mark above each name */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner {
+  padding: 9px 6px 0 12px; border-radius: 0; gap: 3px;
+  background: linear-gradient(var(--sh-band), var(--sh-band)) 12px 9px / 11px 3px no-repeat;
+  background-position-y: 7px; align-items: center;
+}
+body.sh-no-ticks .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner { padding-top: 5px; background-position-y: 3px; }
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner-title {
+  font-family: var(--sh-font-dial); font-size: 17px; line-height: 19px; font-weight: 600; letter-spacing: .018em; opacity: .74; -webkit-mask-image: none;
+}
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:hover .workspace-tab-header-inner-title { opacity: .95; }
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title { opacity: 1; }
+.theme-dark .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title { text-shadow: 0 0 9px color-mix(in srgb, var(--sh-band) 55%, transparent); }
+.theme-dark .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active { background: radial-gradient(ellipse 70% 120% at 40% 60%, color-mix(in srgb, var(--sh-band) 17%, transparent), transparent 100%); }
+/* the pointer: a white hairline at the station you are tuned to */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after { display: none; }
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before {
+  left: 5px; top: 0; bottom: 0; width: 2px; height: auto; border-radius: 0; clip-path: none; box-shadow: none; background: transparent;
+}
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active::before { background: rgba(255,255,255,.5); box-shadow: none; }
+.workspace .mod-root .workspace-tabs.mod-active:not(.mod-stacked) .workspace-tab-header.is-active::before { background: #fff; box-shadow: 0 0 5px rgba(255,255,255,.35); }
+.workspace .mod-root .workspace-tab-header-inner-close-button { padding: 1px; border-radius: 2px; }
+.mod-root .workspace-tab-header.is-being-dragged, .workspace-tab-header.is-being-dragged { opacity: .55; }
+.drag-ghost { background: var(--sh-black); color: var(--sh-print); border-radius: 2px; }
+
+/* stacked tabs: each spine is a strip of the same glass */
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header {
+  --sh-band: var(--sh-am); --icon-color: var(--sh-band); --icon-color-hover: #fff; --tab-text-color-focused: var(--sh-band); --background-modifier-hover: rgba(255,255,255,.14); --text-accent: var(--sh-band);
+  background-color: var(--sh-glass); color: var(--sh-band); box-shadow: -1px 0 0 #000, inset 1px 0 0 rgba(255,255,255,.12);
+}
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header:is([data-type="markdown"], [data-type="empty"]) { --sh-band: var(--sh-fm); }
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-header-inner-title { font-family: var(--sh-font-dial); font-size: 17px; font-weight: 600; letter-spacing: .02em; color: var(--sh-band); }
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-header.is-active { box-shadow: -1px 0 0 #000, inset 2px 0 0 #fff; }
+
+/* sidebar tabs: small keys; the one in use is a lit window */
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header { border-radius: 2px; }
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover { background: var(--background-modifier-hover); box-shadow: none; }
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active, .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active:hover { background: var(--sh-glass); box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active :is(.workspace-tab-header-inner-icon, .workspace-tab-header-inner-title) { color: var(--sh-fm); }
+
+/* a sidebar too narrow for its icons: they scroll sideways, and a fade marks the side where more are waiting */
+@property --sh-more-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --sh-more-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes sh-more { 0% { --sh-more-l: 0px; --sh-more-r: 22px; } 12%, 88% { --sh-more-l: 22px; --sh-more-r: 22px; } 100% { --sh-more-l: 22px; --sh-more-r: 0px; } }
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container > .workspace-tab-header-container-inner {
+  flex: 0 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; padding-inline: 1px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--sh-more-l), #000 calc(100% - var(--sh-more-r)), transparent);
+  animation: sh-more linear both; animation-timeline: scroll(self x);
+}
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header { flex: 0 0 auto; }
+
+/* ---------- 9. The engraved line: folder / NOTE ---------- */
+body:not(.is-mobile) .view-header { height: 34px; border-bottom: 1px solid var(--sh-groove); }
+body:not(.is-mobile) .mod-root .view-header-title-container { font-family: var(--sh-font-panel); font-stretch: 125%; letter-spacing: .07em; font-size: 12px; font-weight: 500; }
+body:not(.is-mobile) .mod-root .view-header-title-parent { font-size: 10px; color: var(--sh-ink-2); }
+body:not(.is-mobile) .mod-root .view-header-title-parent .view-header-breadcrumb-separator { font-size: 13px; line-height: 1; color: var(--sh-ink-2); padding: 0 4px; font-weight: 400; align-self: center; }
+body:not(.is-mobile) .mod-root .view-header-breadcrumb { align-self: center; }
+body:not(.sh-no-caps):not(.is-mobile) .mod-root :is(.view-header-title-parent, .view-header-title:not(:focus)) { text-transform: uppercase; }
+
+/* the tuning knob at the end of the scale: a new tab */
+body:not(.is-mobile) .mod-root .workspace-tab-header-container > .workspace-tab-header-new-tab { padding: 0; margin-inline: 9px 6px; align-self: center; }
+body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon {
+  --icon-size: 13px; --icon-stroke: 2px; width: 25px; height: 25px; padding: 0; border-radius: 50%; corner-shape: round; color: #1b1a18;
+  background: conic-gradient(from 10deg, #f8f7f4, #a9a6a0 9%, #efede9 20%, #b7b4ae 34%, #fbfaf8 50%, #a5a29b 60%, #eceae5 72%, #b1aea8 86%, #f8f7f4);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.5), 0 0 0 2px #191816, 0 0 0 3.5px #c9c6c0, 0 0 0 4.5px rgba(0,0,0,.5), 0 3px 5px 2px rgba(0,0,0,.28); transform: scale(.8);
+}
+.theme-dark:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon { filter: brightness(.78); }
+body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon:hover { filter: brightness(1.08); }
+body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon svg { opacity: .85; }

@@ -1,0 +1,71 @@
+/* ---------- 17. Plugins ---------- */
+/* Notebook Navigator reads its colors from variables */
+body:not(.sh-own-nn) {
+  /* solid on purpose: its sticky headers sit over scrolling rows */
+  --nn-theme-nav-bg: var(--sh-face-solid); --nn-theme-list-bg: var(--sh-face-solid);
+  --nn-theme-foreground: var(--sh-ink); --nn-theme-foreground-muted: var(--sh-ink-2); --nn-theme-foreground-faded: var(--sh-ink-2);
+  --nn-theme-divider-border-color: var(--sh-groove); --nn-theme-divider-resize-handle-hover-bg: var(--sh-accent-ink);
+  --nn-theme-navitem-border-radius: 2px; --nn-theme-navitem-selected-bg: var(--sh-glass); --nn-theme-navitem-selected-inactive-bg: color-mix(in srgb, var(--sh-ink) 14%, transparent);
+  --nn-theme-navitem-selected-name-color: var(--sh-print); --nn-theme-navitem-selected-icon-color: var(--sh-fm); --nn-theme-navitem-selected-chevron-color: var(--sh-print-2); --nn-theme-navitem-selected-count-color: var(--sh-print-2);
+  --nn-theme-navitem-selected-inactive-name-color: var(--sh-ink); --nn-theme-navitem-selected-inactive-icon-color: var(--sh-ink); --nn-theme-navitem-selected-inactive-chevron-color: var(--sh-ink-2); --nn-theme-navitem-selected-inactive-count-color: var(--sh-ink-2);
+  --nn-theme-navitem-hover-bg: var(--background-modifier-hover);
+  --nn-theme-file-border-radius: 2px; --nn-theme-file-selected-bg: var(--sh-glass); --nn-theme-file-selected-inactive-bg: color-mix(in srgb, var(--sh-ink) 14%, transparent);
+  --nn-theme-file-selected-name-color: var(--sh-print); --nn-theme-file-selected-preview-color: var(--sh-print-2); --nn-theme-file-selected-date-color: var(--sh-print-2); --nn-theme-file-selected-parent-color: var(--sh-print-2); --nn-theme-file-selected-tag-color: var(--sh-am); --nn-theme-file-selected-property-color: var(--sh-print-2); --nn-theme-file-selected-word-count-color: var(--sh-print-2);
+  --nn-theme-file-selected-inactive-name-color: var(--sh-ink); --nn-theme-file-selected-inactive-preview-color: var(--sh-ink-2); --nn-theme-file-selected-inactive-date-color: var(--sh-ink-2); --nn-theme-file-selected-inactive-parent-color: var(--sh-ink-2); --nn-theme-file-selected-inactive-tag-color: var(--sh-green-ink); --nn-theme-file-selected-inactive-property-color: var(--sh-ink-2); --nn-theme-file-selected-inactive-word-count-color: var(--sh-ink-2);
+  --nn-theme-file-tag-color: var(--sh-green-ink); --nn-theme-file-tag-border-color: color-mix(in srgb, var(--sh-green-ink) 45%, transparent); --nn-theme-file-tag-border-radius: 2px; --nn-theme-file-property-border-radius: 2px; --nn-theme-file-feature-border-radius: 2px;
+  --nn-theme-list-header-breadcrumb-color: var(--sh-ink); --nn-theme-list-group-header-color: var(--sh-ink-2); --nn-theme-list-heading-color: var(--sh-ink-2); --nn-theme-list-separator-color: color-mix(in srgb, var(--sh-ink) 18%, transparent);
+  --nn-theme-quick-actions-bg: var(--sh-face); --nn-theme-quick-actions-border: var(--sh-groove);
+  --nn-theme-calendar-day-today-bg: var(--sh-glass); --nn-theme-calendar-day-today-color: var(--sh-fm); --nn-theme-calendar-day-active-border-color: var(--sh-accent-ink);
+}
+body:not(.sh-own-nn) .notebook-navigator :is(.nn-date-group-header, .nn-pane-header-text, .nn-list-group-header) { font-family: var(--sh-font-panel); font-stretch: 118%; letter-spacing: .04em; }
+body:not(.sh-own-nn) .notebook-navigator .nn-navitem-count { font-family: var(--sh-font-dial); font-size: 14px; }
+
+body:not(.sh-own-nn) .notebook-navigator:is(:focus, :focus-within) .nn-file.nn-selected > .nn-file-content, body:not(.sh-own-nn) .notebook-navigator .nn-navitem.nn-selected > .nn-navitem-content { box-shadow: inset 2px 0 0 #fff; }
+
+/* File Tree Alternative */
+body:not(.sh-own-fta):is(.theme-light, .theme-dark) {
+  --oz-fta-header-background-color: transparent; --oz-fta-header-icon-colors: var(--sh-ink-2); --oz-fta-folder-icon-color: var(--sh-ink-2);
+  --oz-fta-folder-indendation-guide-color: color-mix(in srgb, var(--sh-ink) 20%, transparent); --oz-fta-file-pane-foldername-color: var(--sh-ink); --oz-fta-file-pane-file-name-color: var(--sh-ink-2);
+  --oz-fta-folder-pane-file-name-color: var(--sh-ink); --oz-fta-all-panes-active-text-color: var(--sh-accent-ink);
+}
+body:not(.sh-own-fta) .workspace-leaf-content[data-type="file-tree-view"] :is(.oz-folders-action-items, .oz-flex-container, .file-tree-header-fixed) { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body:not(.sh-own-fta) .oz-folder-name.is-folder-active { color: var(--sh-accent-ink) !important; }
+body:not(.sh-own-fta) .oz-file-tree-header { font-family: var(--sh-font-panel); font-stretch: 118%; font-size: 12px; letter-spacing: .05em; }
+body:not(.sh-own-fta) .oz-nav-file { border-bottom-color: color-mix(in srgb, var(--sh-ink) 14%, transparent); border-radius: 0; }
+body:not(.sh-own-fta) :is(.oz-folder-element, .oz-nav-file):hover { background-color: var(--background-modifier-hover); }
+body:not(.sh-own-fta) div.oz-nav-file:is(.is-active, .is-selected) { background: linear-gradient(#fff, #fff) 5px 0 / 2px 100% no-repeat, var(--sh-glass); border-radius: 2px; padding-inline-start: 8px; }
+body:not(.sh-own-fta) div.oz-nav-file:is(.is-active, .is-selected) :is(div.oz-nav-file-title, div.oz-nav-file-title-content, .oz-nav-file-preview-excerpt) { background: transparent; color: var(--sh-print); }
+body:not(.sh-own-fta) :is(#file-tree-divider, #file-tree-divider-horizontal) { opacity: 1; border-color: var(--sh-groove); border-width: 1px; }
+body:not(.sh-own-fta) :is(.oz-nav-file-tag, .oz-nav-file-preview-tag, .oz-nav-file-preview-alias) { border-radius: 2px; }
+
+/* Floating TOC: the outline as scale marks, one per heading */
+body:not(.sh-own-toc):is(.theme-light, .theme-dark) {
+  --floating-toc-line-color: var(--sh-ink-3); --floating-toc-highlight-color: var(--sh-accent-ink); --floating-toc-highlight-color-rgb: var(--interactive-accent-hsl); --floating-toc-font-color: var(--sh-print); --floating-toc-hover-color: #fff; --floating-toc-background-color: var(--sh-black);
+}
+body:not(.sh-own-toc) .floating-toc-div .heading-list-item .line-wrap .line { background: var(--sh-ink-3); border-radius: 0; opacity: 1; }
+body:not(.sh-own-toc) .floating-toc-div .heading-list-item.located .line-wrap .line { background: var(--sh-accent-ink); scale: 1; height: 3px; filter: none; }
+body:not(.sh-own-toc) .floating-toc-div:is(:hover, .pin) .floating-toc { @glass; background: var(--sh-black); border: 1px solid #000; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.13), var(--shadow-s); }
+body:not(.sh-own-toc) .floating-toc-div:is(:hover, .pin) .heading-list-item .text-wrap .text { color: var(--sh-print-2); font-family: var(--font-interface); border-radius: 0; }
+body:not(.sh-own-toc) .floating-toc-div:is(:hover, .pin) .heading-list-item .text-wrap .text:hover { color: #fff; font-weight: inherit; }
+body:not(.sh-own-toc) .floating-toc-div:is(:hover, .pin) .heading-list-item.located .text-wrap .text { color: var(--sh-fm); }
+body:not(.sh-own-toc) .floating-toc-div:is(:hover, .pin) .toolbar { color: var(--sh-print-2); }
+
+/* Omnisearch sits in the palette window */
+body:not(.sh-own-omni) .omnisearch-modal .omnisearch-result__title { font-weight: 600; color: var(--sh-print); }
+body:not(.sh-own-omni) .omnisearch-modal .suggestion-item.is-selected .omnisearch-result__title { color: var(--sh-fm); }
+body:not(.sh-own-omni) .omnisearch-modal :is(.omnisearch-result__counter, .omnisearch-result__folder-path) { font-family: var(--sh-font-dial); font-size: 14px; letter-spacing: .03em; color: var(--sh-print-2); }
+body:not(.sh-own-omni) .omnisearch-modal .omnisearch-result__body { color: var(--sh-print-2); }
+body:not(.sh-own-omni) .omnisearch-default-highlight { text-decoration-color: var(--sh-fm); text-decoration-thickness: 2px; }
+
+/* Supercharged Links: its own colors win; the theme only keeps the underline quiet */
+.data-link-text, .data-link-icon, .data-link-icon-after { text-decoration-thickness: 1px; }
+
+/* Pretty Properties: square pills, its own colors kept */
+body:not(.sh-own-pp) .metadata-container .multi-select-pill, body:not(.sh-own-pp) [data-property-pill-value] { border-radius: 2px; }
+
+/* Style Settings */
+.style-settings-heading { border-radius: 0; }
+.style-settings-heading[data-level="1"] > .setting-item-info > .setting-item-name { font-size: 12px; font-weight: 600; }
+body:not(.sh-no-caps) .style-settings-heading[data-level="1"] > .setting-item-info > .setting-item-name { text-transform: uppercase; }
+
+@media (prefers-reduced-motion: reduce) { .checkbox-container::after { transition: none; } }
