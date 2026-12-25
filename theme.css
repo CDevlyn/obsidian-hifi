@@ -1047,3 +1047,7 @@ body:not(.hf-own-pp) .metadata-container .multi-select-pill, body:not(.hf-own-pp
 body:not(.hf-no-caps) .style-settings-heading[data-level="1"] > .setting-item-info > .setting-item-name { text-transform: uppercase; }
 
 @media (prefers-reduced-motion: reduce) { .checkbox-container::after { transition: none; } }
+
+/* another theme's add-on leaves these behind while HiFi is on: letters and a symbol
+   in every tab, arrows over the sidebar icons (HiFi scrolls and fades those itself) and a tab column handle */
+.workspace-tab-header :is(.rp-tabmark-initials, .rp-tabmark-symbol), .workspace-tab-header-container > :is(.rp-tab-arrow, .rp-tab-arrow.is-shown, .rp-tabcol-resizer) { display: none; }
