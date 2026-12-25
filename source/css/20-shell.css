@@ -1,10 +1,10 @@
 /* ---------- 6. The front panel: one sheet of metal behind everything ---------- */
 body:not(.is-mobile), body:not(.is-mobile).is-translucent {
-  background-color: var(--hf-face);
+  background-color: var(--hf-metal);
 }
-body:not(.is-mobile) > .app-container { position: relative; padding-inline: var(--hf-side); isolation: isolate; }
+body:not(.is-mobile) > .app-container { position: relative; padding-inline: var(--hf-pad-l) var(--hf-wood-r); isolation: isolate; }
 body:not(.is-mobile) > .app-container > .horizontal-main-container > .workspace {
-  background-color: var(--hf-face);
+  background-color: var(--hf-metal);
   position: relative;
 }
 /* the grain sits in its own layer so its strength can differ between light and dark */
@@ -25,19 +25,19 @@ body:not(.is-mobile) .workspace-split.mod-root .view-content { background-color:
 /* wood sides, proud of the metal: they throw a shadow on it */
 body:not(.is-mobile):not(.hf-sides-none) > .app-container::before,
 body:not(.is-mobile):not(.hf-sides-none) > .app-container::after {
-  content: ""; position: absolute; top: 0; bottom: 0; width: var(--hf-side); z-index: 11; pointer-events: none;
+  content: ""; position: absolute; top: 0; bottom: 0; width: var(--hf-wood-l); z-index: 11; pointer-events: none;
   background-color: var(--hf-wood);
   background-image: linear-gradient(90deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.35)), var(--hf-wood-tile);
   background-size: 100% 100%, 64px 512px;
   background-blend-mode: normal, var(--hf-wood-blend, overlay);
 }
 body:not(.is-mobile) > .app-container::before { inset-inline-start: 0; box-shadow: 1px 0 0 rgba(0,0,0,.55), 3px 0 6px rgba(0,0,0,.28); }
-body:not(.is-mobile) > .app-container::after { inset-inline-end: 0; box-shadow: -1px 0 0 rgba(0,0,0,.55), -3px 0 6px rgba(0,0,0,.28); }
+body:not(.is-mobile) > .app-container::after { inset-inline-end: 0; width: var(--hf-wood-r); box-shadow: -1px 0 0 rgba(0,0,0,.55), -3px 0 6px rgba(0,0,0,.28); }
 .theme-dark:not(.is-mobile) > .app-container::before, .theme-dark:not(.is-mobile) > .app-container::after { filter: brightness(.72); }
 
 /* wide: the ribbon stands on the wood, so the wood goes under the workspace and the metal starts after it */
-body.hf-sides-wide:not(.is-mobile).show-ribbon > .app-container { background-color: var(--hf-face); }
-body.hf-sides-wide:not(.is-mobile).show-ribbon > .app-container::before { width: calc(var(--hf-side) + var(--ribbon-width)); z-index: -1; }
+body.hf-sides-wide:not(.is-mobile).show-ribbon > .app-container { background-color: var(--hf-metal); }
+body.hf-sides-wide:not(.is-mobile).show-ribbon > .app-container::before { z-index: -1; }
 body.hf-sides-wide:not(.is-mobile).show-ribbon > .app-container > .horizontal-main-container > .workspace { background: none; }
 body.hf-sides-wide:not(.is-mobile).show-ribbon > .app-container > .horizontal-main-container > .workspace::before,
 body.hf-sides-wide:not(.is-mobile).show-ribbon > .app-container > .horizontal-main-container > .workspace::after { inset-inline-start: var(--ribbon-width); }
@@ -50,13 +50,13 @@ body.mod-macos.is-hidden-frameless.hf-sides-wide.show-ribbon:not(.is-mobile, .is
 body:not(.is-mobile):has(> .app-container > .status-bar) > .app-container { --hf-foot: var(--hf-plinth); }
 body:not(.is-mobile) > .app-container > .horizontal-main-container > .workspace::after {
   content: ""; position: absolute; inset-inline: 0; bottom: 0; height: var(--hf-foot, 0px); z-index: 0; pointer-events: none;
-  background: var(--hf-black); box-shadow: 0 -1px 0 var(--hf-groove), 0 -2px 0 var(--hf-groove-hi), inset 0 6px 8px -6px #000;
+  background: var(--hf-black); box-shadow: var(--hf-foot-line), var(--hf-foot-shade);
 }
 body:not(.is-mobile) .workspace > :is(.workspace-ribbon, .mod-root, .mod-right-split) { padding-bottom: var(--hf-foot, 0px); }
 body:not(.is-mobile) .workspace > .mod-left-split:not(:has(> .workspace-sidedock-vault-profile)) { padding-bottom: var(--hf-foot, 0px); }
 
 body:not(.is-mobile) .status-bar {
-  position: absolute; inset-inline: var(--hf-side); bottom: 0; height: var(--hf-plinth); width: auto;
+  position: absolute; inset-inline: var(--hf-pad-l) var(--hf-wood-r); bottom: 0; height: var(--hf-plinth); width: auto;
   z-index: 0; background: transparent; border: 0; border-radius: 0; padding: 0 10px; align-items: center; justify-content: flex-end; gap: 2px;
   color: var(--hf-print-2); font-size: 11px; font-weight: 500; font-stretch: 112%; letter-spacing: .02em;
   pointer-events: none;
@@ -78,19 +78,20 @@ body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vaul
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-name { font-stretch: 118%; font-weight: 500; font-size: 12px; letter-spacing: .03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-actions { flex: 0 0 auto; padding-inline-start: 8px; border-inline-start: 1px solid rgba(255,255,255,.28); }
 /* status items may run under the left sidebar in a narrow window: the panel there stays solid */
-body:not(.is-mobile) .workspace > .mod-left-split:not(.is-sidedock-collapsed) > .workspace-sidedock-vault-profile { background: var(--hf-black); }
+body:not(.is-mobile) .workspace > .mod-left-split:not(.is-sidedock-collapsed) > .workspace-sidedock-vault-profile { background: var(--hf-black); box-shadow: var(--hf-foot-shade); }
 
 /* ---------- 7. Window frame ---------- */
 /* Linux and Windows: the buttons keep Obsidian's reserved 126px, moved in by the wood; Close still reaches the window corner */
 body:is(.mod-linux, .mod-windows).is-hidden-frameless:not(.is-fullscreen) .titlebar-button-container.mod-right { background: transparent; color: var(--hf-ink-2); }
-body:is(.mod-linux, .mod-windows).is-hidden-frameless:not(.is-fullscreen) .titlebar-button.mod-close { padding-inline-end: calc(16px + var(--hf-side)); }
+body:is(.mod-linux, .mod-windows).is-hidden-frameless:not(.is-fullscreen) .titlebar-button.mod-close { padding-inline-end: calc(16px + var(--hf-wood-r)); }
 body:is(.mod-linux, .mod-windows) .titlebar-button:hover { background: var(--background-modifier-hover); color: var(--hf-ink); }
-body:is(.mod-linux, .mod-windows) .titlebar-button.mod-close:hover { background: var(--color-red); color: #fff; }
+body:is(.mod-linux, .mod-windows) .titlebar-button.mod-close:hover { background: linear-gradient(#c42b1c, #c42b1c) 0 0 / calc(100% - var(--hf-wood-r)) 100% no-repeat; color: #fff; }
 /* macOS: Obsidian reads --traffic-lights-offset-x to place its three buttons; moved in by the wood, with room kept for them */
 body.mod-macos:not(.is-fullscreen):not(.is-popout-modal) { --traffic-lights-offset-x: 62px; }
 body.mod-macos.hf-sides-none:not(.is-fullscreen):not(.is-popout-modal) { --traffic-lights-offset-x: 40px; }
-body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile) .sidebar-toggle-button.mod-right { inset-inline-end: calc(var(--frame-right-space) + var(--hf-side)); background: transparent; }
-body.is-frameless:not(.is-hidden-frameless) .titlebar { background-color: var(--hf-face); color: var(--hf-ink-2); }
+body.mod-macos.hf-sides-wide:not(.show-ribbon, .is-fullscreen, .is-popout-modal, .is-popout-window) { --traffic-lights-offset-x: 150px; }
+body.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile) .sidebar-toggle-button.mod-right { inset-inline-end: calc(var(--frame-right-space) + var(--hf-wood-r)); background: transparent; }
+body.is-frameless:not(.is-hidden-frameless) .titlebar { background-color: var(--hf-metal); color: var(--hf-ink-2); }
 
 /* ribbon and its top corner are the same metal; one engraved line parts them from the sidebar */
 .workspace-ribbon.mod-primary::before { border-bottom: 0; }
@@ -101,6 +102,10 @@ body:not(.is-mobile) .workspace-ribbon.mod-primary, body:not(.is-mobile) .worksp
 body:not(.is-mobile) .workspace-ribbon.mod-primary::before { background: linear-gradient(90deg, var(--hf-groove) 50%, var(--hf-groove-hi) 50%) right 0 top 0 / 2px 100% no-repeat; }
 body.hf-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary, body.hf-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary::before { background: none; }
 .side-dock-actions { gap: 2px; }
+/* vault, help and settings that a plugin put in the ribbon: Obsidian shows the same three at the foot of the open left sidebar */
+body:not(.is-mobile, .hf-keep-doubles, .hider-vault) .workspace:has(> .mod-left-split:not(.is-sidedock-collapsed) > .workspace-sidedock-vault-profile) > .workspace-ribbon.mod-primary > :not(.side-dock-actions, .sidebar-toggle-button):is(.clickable-icon, .side-dock-ribbon-action, .workspace-drawer-vault-switcher, .workspace-drawer-vault-actions):has(svg:is(.lucide-chevrons-up-down, .lucide-help-circle, .lucide-circle-help, .lucide-circle-question-mark, .help, .vault, .lucide-vault, .lucide-settings)),
+body:not(.is-mobile, .hf-keep-doubles, .hider-vault) .workspace:has(> .mod-left-split:not(.is-sidedock-collapsed) > .workspace-sidedock-vault-profile) > .workspace-ribbon.mod-primary > :not(.side-dock-actions, .sidebar-toggle-button) :is(.clickable-icon, .side-dock-ribbon-action, .workspace-drawer-vault-switcher):has(> svg:is(.lucide-chevrons-up-down, .lucide-help-circle, .lucide-circle-help, .lucide-circle-question-mark, .help, .vault, .lucide-vault, .lucide-settings), > * > svg.lucide-chevrons-up-down),
+body:not(.is-mobile, .hf-keep-doubles, .hider-vault) .workspace:has(> .mod-left-split:not(.is-sidedock-collapsed) > .workspace-sidedock-vault-profile) > .workspace-ribbon.mod-primary > .side-dock-actions > .side-dock-ribbon-action:is(:has(> svg.lucide-chevrons-up-down), [aria-label="Settings" i], [aria-label="Open settings" i], [aria-label="Help" i], [aria-label="Open help" i]) { display: none; }
 
 body.mod-macos.is-hidden-frameless:not(.is-fullscreen) .workspace-ribbon.mod-primary::before { background: none; }
 

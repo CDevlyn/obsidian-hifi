@@ -1,6 +1,6 @@
 /* ---------- 17. Plugins ---------- */
 /* Notebook Navigator reads its colors from variables */
-body:not(.hf-own-nn) {
+body:not(.hf-own-nn), body:not(.hf-own-nn):is(.hf-metal-gunmetal, .hf-metal-black) .mod-sidedock {
   /* solid on purpose: its sticky headers sit over scrolling rows */
   --nn-theme-nav-bg: var(--hf-face-solid); --nn-theme-list-bg: var(--hf-face-solid);
   --nn-theme-foreground: var(--hf-ink); --nn-theme-foreground-muted: var(--hf-ink-2); --nn-theme-foreground-faded: var(--hf-ink-2);
@@ -22,8 +22,11 @@ body:not(.hf-own-nn) .notebook-navigator .nn-navitem-count { font-family: var(--
 
 body:not(.hf-own-nn) .notebook-navigator:is(:focus, :focus-within) .nn-file.nn-selected > .nn-file-content, body:not(.hf-own-nn) .notebook-navigator .nn-navitem.nn-selected > .nn-navitem-content { box-shadow: inset 2px 0 0 #fff; }
 
+/* the dark metals in light mode: Notebook Navigator works its colors out for the whole window, so they are named again for the sidebars */
+body:not(.hf-own-nn):is(.hf-metal-gunmetal, .hf-metal-black) .mod-sidedock { --nn-theme-header-button-icon-color: var(--icon-color); --nn-theme-header-button-active-icon-color: #fff; --nn-theme-header-button-disabled-icon-color: var(--icon-color); --nn-theme-nav-separator-color: var(--nn-theme-foreground); --nn-theme-nav-indent-guide-color: var(--nn-theme-foreground-faded); --nn-theme-nav-leader-color: var(--nn-theme-foreground-faded); --nn-theme-navitem-chevron-color: var(--nn-theme-foreground); --nn-theme-navitem-icon-color: var(--nn-theme-foreground); --nn-theme-navitem-name-color: var(--nn-theme-foreground); --nn-theme-navitem-count-color: var(--nn-theme-foreground); --nn-theme-file-name-color: var(--nn-theme-foreground); --nn-theme-file-preview-color: var(--nn-theme-foreground); --nn-theme-file-date-color: var(--nn-theme-foreground); --nn-theme-file-word-count-color: var(--nn-theme-foreground); --nn-theme-file-parent-color: var(--nn-theme-foreground); --nn-theme-file-property-color: var(--nn-theme-foreground); --nn-theme-quick-actions-icon-color: var(--nn-theme-foreground-muted); --nn-theme-quick-actions-icon-hover-color: var(--nn-theme-foreground); --nn-theme-list-header-icon-color: var(--nn-theme-foreground-muted); --nn-theme-calendar-header-color: var(--nn-theme-foreground); --nn-theme-calendar-weekday-color: var(--nn-theme-foreground-muted); --nn-theme-calendar-week-color: var(--nn-theme-foreground-muted); --nn-theme-calendar-day-in-month-color: var(--nn-theme-foreground); --nn-theme-calendar-day-outside-month-color: var(--nn-theme-foreground-faded); --nn-theme-calendar-note-indicator-color: var(--nn-theme-foreground-faded); --nn-theme-mobile-list-header-breadcrumb-color: var(--nn-theme-foreground); --nn-theme-navitem-file-name-color: var(--nn-theme-foreground); --nn-theme-mobile-toolbar-button-icon-color: var(--nn-theme-foreground); }
+
 /* File Tree Alternative */
-body:not(.hf-own-fta):is(.theme-light, .theme-dark) {
+body:not(.hf-own-fta):is(.theme-light, .theme-dark), body:not(.hf-own-fta):is(.theme-light, .theme-dark) .mod-sidedock {
   --oz-fta-header-background-color: transparent; --oz-fta-header-icon-colors: var(--hf-ink-2); --oz-fta-folder-icon-color: var(--hf-ink-2);
   --oz-fta-folder-indendation-guide-color: color-mix(in srgb, var(--hf-ink) 20%, transparent); --oz-fta-file-pane-foldername-color: var(--hf-ink); --oz-fta-file-pane-file-name-color: var(--hf-ink-2);
   --oz-fta-folder-pane-file-name-color: var(--hf-ink); --oz-fta-all-panes-active-text-color: var(--hf-accent-ink);

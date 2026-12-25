@@ -12,9 +12,15 @@ body {
   --font-text-theme: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-monospace-theme: "Source Code Pro", ui-monospace, monospace;
 
-  /* cabinet */
+  /* cabinet: the wood on each side, and the room the window keeps for it */
   --hf-side: 14px;
+  --hf-wood-l: var(--hf-side);
+  --hf-wood-r: var(--hf-side);
+  --hf-pad-l: var(--hf-side);
+  --hf-wide: 58px;   /* the slim side plus the ribbon */
   --hf-plinth: 38px;
+  --hf-foot-line: 0 -1px 0 var(--hf-groove), 0 -2px 0 var(--hf-groove-hi);
+  --hf-foot-shade: inset 0 6px 8px -6px #000;   /* the shadow the metal throws on the black panel, on every part of it */
   --hf-wood: #5f3b24;
 
   /* black control panel and dial glass: the same in both modes, as on the tuner */
@@ -29,6 +35,9 @@ body {
 body.hf-wood-teak { --hf-wood: #a4693c; --hf-wood-blend: soft-light; }
 body.hf-wood-rosewood { --hf-wood: #532a22; }
 body.hf-sides-none, body.is-mobile { --hf-side: 0px; }
+/* wide: both sides as wide as the slim side plus the ribbon. With the ribbon showing, the ribbon itself fills that room on the left */
+body.hf-sides-wide:not(.is-mobile, .is-popout-window) { --hf-wood-l: var(--hf-wide); --hf-wood-r: var(--hf-wide); --hf-pad-l: var(--hf-wide); }
+body.hf-sides-wide.show-ribbon:not(.is-mobile, .is-popout-window) { --hf-pad-l: var(--hf-side); }
 
 /* the lamp: hue of band 1 is Obsidian's own accent, so a custom accent in Appearance still wins */
 .theme-dark, .theme-light { --accent-h: 31; --accent-s: 92%; --accent-l: 62%; }
@@ -105,6 +114,34 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --background-modifier-cover: rgba(8, 7, 6, .6);
   --text-on-accent: #1b1207;
 }
+
+/* ---------- 4b. Other metal tones: only the metal and the lettering on it change ---------- */
+.theme-light.hf-metal-bright { --hf-face: #e9e8e5; --hf-face-2: #dfdeda; --hf-face-solid: #efeeeb; --hf-face-hi: #ffffff; --hf-groove: rgba(25, 23, 20, .28); }
+.theme-light.hf-metal-champagne { --hf-face: #ddd3bf; --hf-face-2: #d2c7b1; --hf-face-solid: #e2d9c7; --hf-face-hi: #f7f1e4; --hf-groove: rgba(44, 34, 16, .34); }
+.theme-light.hf-metal-steel { --hf-face: #c1c2c3; --hf-face-2: #b5b7b8; --hf-face-solid: #c8c9ca; --hf-face-hi: #e6e7e8; --hf-groove: rgba(18, 21, 25, .4); --hf-ink-2: #403e3a; --hf-ink-3: #474440; --hf-green-ink: #1f4d15; --hf-sheen: rgba(255, 255, 255, .24); }
+.theme-light.hf-metal-steel:not(.is-mobile .is-mobile) :is(.workspace-ribbon, .mod-sidedock) { --hf-accent-ink: hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 20%)); --hf-green-ink: #1b4113; --text-accent: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); --tag-color: var(--hf-green-ink); }
+.theme-dark.hf-metal-bright { --hf-face: #484643; --hf-face-2: #3f3d3a; --hf-face-solid: #4c4a46; --hf-face-hi: #67645e; --hf-groove-hi: rgba(255, 255, 255, .1); --hf-ink-2: #cbc5ba; --hf-ink-3: #b9b3a8; }
+.theme-dark.hf-metal-bright:not(.is-mobile .is-mobile) :is(.workspace-ribbon, .mod-sidedock) { --hf-accent-ink: hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 74%)); --text-accent: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); }
+.theme-dark.hf-metal-champagne { --hf-face: #3d3629; --hf-face-2: #342e23; --hf-face-solid: #413a2c; --hf-face-hi: #5c5240; --hf-ink-2: #c2baaa; --hf-ink-3: #aaa292; }
+.theme-dark.hf-metal-steel { --hf-face: #262829; --hf-face-2: #202223; --hf-face-solid: #292b2c; --hf-face-hi: #404345; }
+.theme-dark.hf-metal-gunmetal { --hf-face: #1d1f20; --hf-face-2: #18191a; --hf-face-solid: #202223; --hf-face-hi: #36393b; }
+.theme-dark.hf-metal-black { --hf-face: #121110; --hf-face-2: #0e0d0c; --hf-face-solid: #161514; --hf-face-hi: #33312e; --hf-groove-hi: rgba(255, 255, 255, .1); --hf-metal-alpha: .34; }
+/* the two dark metals in light mode: the notes stay light, and everything standing on the metal gets white lettering */
+.theme-light.hf-metal-gunmetal { --hf-panel: #3a3d3f; --hf-panel-hi: #6b7176; }
+.theme-light.hf-metal-black { --hf-panel: #1f1e1c; --hf-panel-hi: #4a4742; }
+.theme-light:is(.hf-metal-gunmetal, .hf-metal-black):not(.is-mobile) { --hf-metal-alpha: .42; --hf-sheen: rgba(255, 255, 255, .04); }
+.theme-light:is(.hf-metal-gunmetal, .hf-metal-black):not(.is-mobile) :is(.workspace-ribbon, .mod-sidedock, .mod-root .workspace-tab-header-container, .mod-root .view-header, .titlebar) {
+  @glass;
+  --hf-face: var(--hf-panel); --hf-face-2: color-mix(in srgb, var(--hf-panel) 88%, #000); --hf-face-solid: var(--hf-panel); --hf-face-hi: var(--hf-panel-hi);
+  --hf-groove: rgba(0, 0, 0, .62); --hf-groove-hi: rgba(255, 255, 255, .1);
+  --hf-ink: #f1ede4; --hf-ink-2: #cfcac0; --hf-ink-3: #bdb7ac; --text-normal: #f1ede4; --text-muted: #cfcac0; --text-faint: #bdb7ac; --icon-color: #cfcac0; --icon-color-hover: #fff;
+  --hf-page: color-mix(in srgb, var(--hf-panel) 55%, #000); --hf-accent-ink: hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 72%)); --hf-accent-ink-2: #fff; --hf-green-ink: var(--hf-am); --nav-item-color: #cfcac0; --nav-item-color-active: #fff; --nav-heading-color: #f1ede4; --nav-collapse-icon-color: #bdb7ac; --nav-collapse-icon-color-collapsed: #cfcac0;
+  --background-secondary: var(--hf-panel); --background-primary: var(--hf-panel); --background-primary-alt: rgba(0, 0, 0, .22); --nav-indentation-guide-color: rgba(255, 255, 255, .2); --pill-color: #f1ede4; --pill-background: rgba(255, 255, 255, .12);
+  --metadata-label-text-color: #cfcac0; --search-result-background: transparent; --link-unresolved-color: #cfcac0; --color-base-30: rgba(255, 255, 255, .2);
+}
+.theme-light:is(.hf-metal-gunmetal, .hf-metal-black):not(.is-mobile) .mod-sidedock .search-result-file-matched-text { background: rgba(0, 0, 0, .35); color: var(--hf-fm); }
+body { --hf-metal: var(--hf-face); }
+.theme-light:is(.hf-metal-gunmetal, .hf-metal-black) { --hf-metal: var(--hf-panel); --hf-foot-line: 0 -1px 0 rgba(0, 0, 0, .6), 0 -2px 0 rgba(255, 255, 255, .1); }
 
 /* ---------- 5. Obsidian's own variables ---------- */
 .theme-light, .theme-dark {

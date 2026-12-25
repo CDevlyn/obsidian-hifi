@@ -63,7 +63,7 @@ settings:
     -
         id: hf-sides
         title: Wood sides
-        description: Wide puts the ribbon on the wood.
+        description: Both sides change together. Wide is as wide as the ribbon, which then stands on the wood.
         type: class-select
         allowEmpty: false
         default: hf-sides-slim
@@ -78,9 +78,41 @@ settings:
                 label: None
                 value: hf-sides-none
     -
+        id: hf-metal
+        title: Metal tone
+        description: From lightest to darkest. Each one has its own shade for light and dark mode.
+        type: class-select
+        allowEmpty: false
+        default: hf-metal-silver
+        options:
+            -
+                label: Bright
+                value: hf-metal-bright
+            -
+                label: Champagne (warm)
+                value: hf-metal-champagne
+            -
+                label: Silver, as on the tuner
+                value: hf-metal-silver
+            -
+                label: Steel (cool)
+                value: hf-metal-steel
+            -
+                label: Gunmetal
+                value: hf-metal-gunmetal
+            -
+                label: Black
+                value: hf-metal-black
+    -
         id: hf-no-grain
         title: Plain metal
         description: Turns off the brushed grain on the metal.
+        type: class-toggle
+        default: false
+    -
+        id: hf-keep-doubles
+        title: Keep vault, help and settings in the ribbon
+        description: Some plugins put these three in the ribbon. Off, they step aside while the left sidebar is open, because the sidebar already shows them.
         type: class-toggle
         default: false
     -
