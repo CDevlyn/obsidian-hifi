@@ -124,7 +124,7 @@ body:not(.is-mobile) .workspace > :is(.mod-left-split, .mod-right-split) > .work
   box-shadow: 0 0 0 1px rgba(0,0,0,.7), 0 0 0 2px var(--hf-face-hi), inset 0 2px 5px #000;
 }
 .theme-dark .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
-  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--hf-rim), 0 0 9px -1px hsla(var(--accent-h), 90%, 60%, .22), inset 0 2px 5px #000;
+  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--hf-rim), 0 0 9px -1px color-mix(in srgb, var(--hf-fm) 22%, transparent), inset 0 2px 5px #000;
 }
 body.hf-no-ticks .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner { background: var(--hf-glass); }
 .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-spacer { flex: 0 0 0; }
@@ -206,3 +206,25 @@ body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon {
 .theme-dark:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon { filter: brightness(.78); }
 body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon:hover { filter: brightness(1.08); }
 body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon svg { opacity: .85; }
+
+/* ---------- 7b. Windows of their own: Settings, the community lists, and notes moved out of the main window ---------- */
+/* A page cannot draw a shadow outside its window, so these carry their contrast inside it: Settings gets the black glass of the dial for a top bar, and every one a lit rim */
+body.is-popout-modal.is-frameless .titlebar {
+  @glass;
+  background: linear-gradient(#2b2926, var(--hf-glass) 45%); color: var(--hf-print); border-bottom: 1px solid #000; box-shadow: 0 1px 0 var(--hf-fm), 0 3px 8px rgba(0,0,0,.45); z-index: var(--layer-notice);
+  --icon-color: var(--hf-print); --icon-color-hover: #fff; --background-modifier-hover: rgba(255,255,255,.14);
+}
+body.is-popout-modal.is-frameless .titlebar-inner { color: var(--hf-print-2); }
+body.is-popout-modal.is-frameless.is-focused .titlebar-inner { color: var(--hf-fm); }
+body.is-popout-modal.is-frameless .titlebar-text { display: flex; opacity: 1; font-family: var(--hf-font-panel); font-stretch: 112%; font-weight: 600; letter-spacing: .02em; }
+body.is-popout-modal.is-frameless:not(.is-fullscreen) .titlebar-button-container.mod-right { background: transparent; color: var(--hf-print); }
+body.is-popout-modal.is-frameless .titlebar-button:hover { background: rgba(255,255,255,.16); color: #fff; }
+body.is-popout-modal.is-frameless:is(.mod-linux, .mod-windows):not(.is-fullscreen) .titlebar-button.mod-close { padding-inline-end: 16px; }
+body.is-popout-modal.is-frameless:is(.mod-linux, .mod-windows) .titlebar-button.mod-close:hover { background: #c42b1c; color: #fff; }
+body:is(.is-popout-modal, .is-popout-window):is(.mod-linux, .mod-windows):not(.is-fullscreen, .is-maximized)::after {
+  content: ""; position: fixed; inset: 0; z-index: 10002; pointer-events: none;
+  box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px color-mix(in srgb, var(--hf-fm) 45%, #57534d);
+}
+body:is(.is-popout-modal, .is-popout-window):is(.mod-linux, .mod-windows):not(.is-fullscreen, .is-maximized).is-focused::after { box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px var(--hf-fm); }
+/* Settings inside the main window: there a real shadow is possible */
+body:not(.is-mobile, .is-popout-modal) .modal.mod-sidebar-layout { box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--hf-face-hi), 0 4px 14px rgba(0,0,0,.45), 0 34px 110px 12px rgba(0,0,0,.6); }

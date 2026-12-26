@@ -103,6 +103,8 @@ body:not(.hf-no-caps) .metadata-container :is(.metadata-properties-title, .metad
 .canvas-node-container { border-radius: 2px; }
 
 /* ---------- 12. A new tab: the dial itself, with the choices in the middle ---------- */
+/* Obsidian lays this page over the whole tab, the bar with the note's name included: here it starts under that bar */
+.workspace-leaf-content[data-type="empty"] > .view-content { position: relative; }
 @container empty-state (min-width: 430px) {
   .workspace-leaf-content[data-type="empty"] .empty-state-container {
     @glass;
@@ -123,5 +125,5 @@ body:not(.hf-no-caps) .metadata-container :is(.metadata-properties-title, .metad
   .workspace-leaf-content[data-type="empty"] .empty-state-action-list { margin-top: 12px; gap: 1px; width: 230px; }
   .workspace-leaf-content[data-type="empty"] .empty-state-action-list > .text-icon-button.mod-pill { color: var(--hf-print); border-radius: 2px; border-color: transparent; padding-block: 7px; }
   .workspace-leaf-content[data-type="empty"] .empty-state-action-list > .text-icon-button:hover { background: rgba(255,255,255,.1); color: var(--hf-fm); }
-  .theme-dark .workspace-leaf-content[data-type="empty"] .empty-state-container { --hf-bezel: #57534d; box-shadow: 0 0 0 1px #000, 0 0 0 7px #4a4742, 0 0 0 8px #000, 0 0 34px 6px hsla(var(--accent-h), 90%, 58%, .16), inset 0 6px 16px #000; background: radial-gradient(circle, #1f1d1b 0 40%, transparent 41%), radial-gradient(circle, #15140f 40%, color-mix(in srgb, var(--hf-fm) 15%, #15140f) 78%, #15140f); }
+  .theme-dark .workspace-leaf-content[data-type="empty"] .empty-state-container { --hf-bezel: #57534d; box-shadow: 0 0 0 1px #000, 0 0 0 7px #4a4742, 0 0 0 8px #000, 0 0 34px 6px color-mix(in srgb, var(--hf-fm) 16%, transparent), inset 0 6px 16px #000; background: radial-gradient(circle, #1f1d1b 0 40%, transparent 41%), radial-gradient(circle, #15140f 40%, color-mix(in srgb, var(--hf-fm) 15%, #15140f) 78%, #15140f); }
 }

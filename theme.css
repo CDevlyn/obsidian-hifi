@@ -12,7 +12,7 @@ settings:
     -
         id: hf-lamp
         title: Dial lamp
-        description: Color of the lamp behind the tab window. It also sets the accent color, unless you pick your own accent in Appearance.
+        description: Color of the lamp behind the tab window, and the accent color everywhere in HiFi. Obsidian's own accent color in Appearance is not used.
         type: class-select
         allowEmpty: false
         default: hf-lamp-warm
@@ -26,6 +26,16 @@ settings:
             -
                 label: White
                 value: hf-lamp-white
+            -
+                label: Your own color
+                value: hf-lamp-custom
+    -
+        id: hf-lamp-own
+        title: Your own lamp color
+        description: Used when the dial lamp is set to "Your own color". It is made lighter on black glass and darker on a light page, so it stays easy to read.
+        type: variable-color
+        format: hsl-split
+        default: '#f7a145'
     -
         id: hf-one-band
         title: One color for all tabs
@@ -53,56 +63,56 @@ settings:
         default: hf-wood-walnut
         options:
             -
-                label: Walnut, as on the tuner
-                value: hf-wood-walnut
+                label: Aluminum
+                value: hf-wood-aluminum
             -
-                label: Teak
-                value: hf-wood-teak
-            -
-                label: Rosewood
-                value: hf-wood-rosewood
-            -
-                label: Oak
-                value: hf-wood-oak
-            -
-                label: Maple
-                value: hf-wood-maple
-            -
-                label: Cherry
-                value: hf-wood-cherry
+                label: Bakelite
+                value: hf-wood-bakelite
             -
                 label: Black ash
                 value: hf-wood-blackash
             -
-                label: Ebony
-                value: hf-wood-ebony
-            -
                 label: Black paint
                 value: hf-wood-black
             -
-                label: White paint
-                value: hf-wood-white
+                label: Cherry
+                value: hf-wood-cherry
             -
-                label: Red paint
-                value: hf-wood-red
-            -
-                label: Your own color
-                value: hf-wood-custom
-            -
-                label: Smoked glass
-                value: hf-wood-smoked
-            -
-                label: Aluminum
-                value: hf-wood-aluminum
+                label: Ebony
+                value: hf-wood-ebony
             -
                 label: Ivory plastic
                 value: hf-wood-ivory
             -
-                label: Bakelite
-                value: hf-wood-bakelite
+                label: Maple
+                value: hf-wood-maple
+            -
+                label: Oak
+                value: hf-wood-oak
+            -
+                label: Red paint
+                value: hf-wood-red
+            -
+                label: Rosewood
+                value: hf-wood-rosewood
+            -
+                label: Smoked glass
+                value: hf-wood-smoked
+            -
+                label: Teak
+                value: hf-wood-teak
+            -
+                label: Walnut (as on the tuner)
+                value: hf-wood-walnut
+            -
+                label: White paint
+                value: hf-wood-white
+            -
+                label: Your own color
+                value: hf-wood-custom
     -
         id: hf-cabinet-custom
-        title: Your own color
+        title: Your own cabinet color
         description: Used when the finish is set to "Your own color".
         type: variable-color
         format: hex
@@ -298,14 +308,22 @@ body.hf-sides-none, body.is-mobile { --hf-side: 0px; }
 body.hf-sides-wide:not(.is-mobile, .is-popout-window) { --hf-wood-l: var(--hf-wide); --hf-wood-r: var(--hf-wide); --hf-pad-l: var(--hf-wide); }
 body.hf-sides-wide.show-ribbon:not(.is-mobile, .is-popout-window) { --hf-pad-l: var(--hf-side); }
 
-/* the lamp: hue of band 1 is Obsidian's own accent, so a custom accent in Appearance still wins */
-.theme-dark, .theme-light { --accent-h: 31; --accent-s: 92%; --accent-l: 62%; }
-.theme-dark.hf-lamp-green, .theme-light.hf-lamp-green { --accent-h: 142; --accent-s: 62%; --accent-l: 60%; }
-.theme-dark.hf-lamp-white, .theme-light.hf-lamp-white { --accent-h: 36; --accent-s: 62%; --accent-l: 78%; }
+/* the lamp is the accent color. Obsidian writes the accent picked in Appearance straight onto the page, so only !important keeps the lamp in charge */
+.theme-dark, .theme-light { --accent-h: 31 !important; --accent-s: 92% !important; --accent-l: 62% !important; }
+.theme-dark.hf-lamp-green, .theme-light.hf-lamp-green { --accent-h: 142 !important; --accent-s: 62% !important; --accent-l: 60% !important; }
+.theme-dark.hf-lamp-white, .theme-light.hf-lamp-white { --accent-h: 36 !important; --accent-s: 62% !important; --accent-l: 78% !important; }
+/* a lamp color of your own: kept light on the black glass and dark on a light page, whatever color it is. Without it these are empty, and the lamps' own values below are used */
+.theme-dark.hf-lamp-custom, .theme-light.hf-lamp-custom {
+  --accent-h: var(--hf-lamp-own-h, 31) !important; --accent-s: var(--hf-lamp-own-s, 92%) !important; --accent-l: var(--hf-lamp-own-l, 62%) !important;
+  --hf-own: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --hf-own-lit: oklch(from var(--hf-own) max(l, .77) min(c, .19) h); --hf-own-lit-2: oklch(from var(--hf-own) max(l, .85) min(c, .15) h);
+  --hf-own-mark: color-mix(in srgb, var(--hf-own-lit) 30%, transparent);
+  --hf-own-ink: oklch(from var(--hf-own) min(l, .43) min(c, .16) h); --hf-own-ink-2: oklch(from var(--hf-own) min(l, .34) min(c, .13) h);
+}
 body {
-  --hf-fm: hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 58%));
+  --hf-fm: var(--hf-own-lit, hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 58%)));
   --hf-am: #86d063;
-  --hf-glow: hsla(var(--accent-h), 95%, 60%, .0);
+  --hf-glow: transparent;
   --hf-rim: rgba(255, 255, 255, .16);
 }
 body.hf-lamp-green { --hf-am: #5fd8b4; }
@@ -323,8 +341,8 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --hf-ink: #1d1b18;
   --hf-ink-2: #514e48;
   --hf-ink-3: #66625a;
-  --hf-accent-ink: hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 29%));
-  --hf-accent-ink-2: hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 22%));
+  --hf-accent-ink: var(--hf-own-ink, hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 29%)));
+  --hf-accent-ink-2: var(--hf-own-ink-2, hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 22%)));
   --hf-green-ink: #2f6a1f;
   --hf-metal-alpha: .8;
   --hf-sheen: rgba(255, 255, 255, .34);
@@ -339,7 +357,7 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --shadow-s: 0 1px 2px rgba(30, 26, 20, .2), 0 8px 24px rgba(30, 26, 20, .22);
   --shadow-l: 0 2px 6px rgba(30, 26, 20, .22), 0 24px 70px rgba(30, 26, 20, .34);
   --background-modifier-cover: rgba(60, 56, 50, .42);
-  --text-on-accent: #ffffff;
+  --text-on-accent: #ffffff !important;
 }
 /* ---------- 4. Evening: lamp on, metal dim ---------- */
 .theme-dark {
@@ -354,12 +372,12 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --hf-ink-2: #b1aba0;
   --hf-ink-3: #918b80;
   --hf-accent-ink: var(--hf-fm);
-  --hf-accent-ink-2: hsl(var(--accent-h), var(--accent-s), max(calc(var(--accent-l) + 12%), 70%));
+  --hf-accent-ink-2: var(--hf-own-lit-2, hsl(var(--accent-h), var(--accent-s), max(calc(var(--accent-l) + 12%), 70%)));
   --hf-green-ink: var(--hf-am);
   --hf-metal-alpha: .42;
   --hf-sheen: rgba(255, 244, 225, .035);
-  --hf-glow: hsla(var(--accent-h), 95%, 58%, .55);
-  --hf-rim: hsla(var(--accent-h), 80%, 74%, .42);
+  --hf-glow: color-mix(in srgb, var(--hf-fm) 55%, transparent);
+  --hf-rim: color-mix(in srgb, color-mix(in srgb, var(--hf-fm) 70%, #fff) 42%, transparent);
   --color-red: #ff7a64; --color-orange: #f2a24a; --color-yellow: #e6c65c; --color-green: #86d063;
   --color-cyan: #74c7b8; --color-blue: #8fb6cf; --color-purple: #c0a1cb; --color-pink: #e6939f;
   --color-red-rgb: 255, 122, 100; --color-orange-rgb: 242, 162, 74; --color-yellow-rgb: 230, 198, 92; --color-green-rgb: 134, 208, 99;
@@ -371,16 +389,16 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --shadow-s: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 28px rgba(0, 0, 0, .5);
   --shadow-l: 0 2px 6px rgba(0, 0, 0, .5), 0 26px 80px rgba(0, 0, 0, .66);
   --background-modifier-cover: rgba(8, 7, 6, .6);
-  --text-on-accent: #1b1207;
+  --text-on-accent: #1b1207 !important;
 }
 
 /* ---------- 4b. Other metal tones: only the metal and the lettering on it change ---------- */
 .theme-light.hf-metal-bright { --hf-face: #e9e8e5; --hf-face-2: #dfdeda; --hf-face-solid: #efeeeb; --hf-face-hi: #ffffff; --hf-groove: rgba(25, 23, 20, .28); }
 .theme-light.hf-metal-champagne { --hf-face: #ddd3bf; --hf-face-2: #d2c7b1; --hf-face-solid: #e2d9c7; --hf-face-hi: #f7f1e4; --hf-groove: rgba(44, 34, 16, .34); }
 .theme-light.hf-metal-steel { --hf-face: #c1c2c3; --hf-face-2: #b5b7b8; --hf-face-solid: #c8c9ca; --hf-face-hi: #e6e7e8; --hf-groove: rgba(18, 21, 25, .4); --hf-ink-2: #403e3a; --hf-ink-3: #474440; --hf-green-ink: #1f4d15; --hf-sheen: rgba(255, 255, 255, .24); }
-.theme-light.hf-metal-steel:not(.is-mobile .is-mobile) :is(.workspace-ribbon, .mod-sidedock) { --hf-accent-ink: hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 20%)); --hf-green-ink: #1b4113; --text-accent: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); --tag-color: var(--hf-green-ink); }
+.theme-light.hf-metal-steel:not(.is-mobile .is-mobile) :is(.workspace-ribbon, .mod-sidedock) { --hf-accent-ink: var(--hf-own-ink-2, hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 20%))); --hf-green-ink: #1b4113; --text-accent: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); --tag-color: var(--hf-green-ink); }
 .theme-dark.hf-metal-bright { --hf-face: #484643; --hf-face-2: #3f3d3a; --hf-face-solid: #4c4a46; --hf-face-hi: #67645e; --hf-groove-hi: rgba(255, 255, 255, .1); --hf-ink-2: #cbc5ba; --hf-ink-3: #b9b3a8; }
-.theme-dark.hf-metal-bright:not(.is-mobile .is-mobile) :is(.workspace-ribbon, .mod-sidedock) { --hf-accent-ink: hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 74%)); --text-accent: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); }
+.theme-dark.hf-metal-bright:not(.is-mobile .is-mobile) :is(.workspace-ribbon, .mod-sidedock) { --hf-accent-ink: var(--hf-own-lit-2, hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 74%))); --text-accent: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); }
 .theme-dark.hf-metal-champagne { --hf-face: #3d3629; --hf-face-2: #342e23; --hf-face-solid: #413a2c; --hf-face-hi: #5c5240; --hf-ink-2: #c2baaa; --hf-ink-3: #aaa292; }
 .theme-dark.hf-metal-steel { --hf-face: #262829; --hf-face-2: #202223; --hf-face-solid: #292b2c; --hf-face-hi: #404345; }
 .theme-dark.hf-metal-gunmetal { --hf-face: #1d1f20; --hf-face-2: #18191a; --hf-face-solid: #202223; --hf-face-hi: #36393b; }
@@ -400,7 +418,7 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --hf-face: var(--hf-panel); --hf-face-2: color-mix(in srgb, var(--hf-panel) 88%, #000); --hf-face-solid: var(--hf-panel); --hf-face-hi: var(--hf-panel-hi);
   --hf-groove: rgba(0, 0, 0, .62); --hf-groove-hi: rgba(255, 255, 255, .1);
   --hf-ink: #f1ede4; --hf-ink-2: #cfcac0; --hf-ink-3: #bdb7ac; --text-normal: #f1ede4; --text-muted: #cfcac0; --text-faint: #bdb7ac; --icon-color: #cfcac0; --icon-color-hover: #fff;
-  --hf-page: color-mix(in srgb, var(--hf-panel) 55%, #000); --hf-accent-ink: hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 72%)); --hf-accent-ink-2: #fff; --hf-green-ink: var(--hf-am); --nav-item-color: #cfcac0; --nav-item-color-active: #fff; --nav-heading-color: #f1ede4; --nav-collapse-icon-color: #bdb7ac; --nav-collapse-icon-color-collapsed: #cfcac0;
+  --hf-page: color-mix(in srgb, var(--hf-panel) 55%, #000); --hf-accent-ink: var(--hf-own-lit-2, hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 72%))); --hf-accent-ink-2: #fff; --hf-green-ink: var(--hf-am); --nav-item-color: #cfcac0; --nav-item-color-active: #fff; --nav-heading-color: #f1ede4; --nav-collapse-icon-color: #bdb7ac; --nav-collapse-icon-color-collapsed: #cfcac0;
   --background-secondary: var(--hf-panel); --background-primary: var(--hf-panel); --background-primary-alt: rgba(0, 0, 0, .22); --nav-indentation-guide-color: rgba(255, 255, 255, .2); --pill-color: #f1ede4; --pill-background: rgba(255, 255, 255, .12);
   --metadata-label-text-color: #cfcac0; --search-result-background: transparent; --link-unresolved-color: #cfcac0; --color-base-30: rgba(255, 255, 255, .2);
 }
@@ -451,8 +469,8 @@ body { --hf-metal: var(--hf-face); }
   --interactive-normal: var(--color-base-20);
   --interactive-hover: var(--color-base-25);
   --text-selection: color-mix(in srgb, var(--hf-fm) 34%, transparent);
-  --highlight-background: color-mix(in srgb, var(--hf-fm) 38%, transparent);
-  --text-highlight-bg: color-mix(in srgb, var(--hf-fm) 38%, transparent);
+  --highlight-background: var(--hf-own-mark, color-mix(in srgb, var(--hf-fm) 38%, transparent));
+  --text-highlight-bg: var(--hf-own-mark, color-mix(in srgb, var(--hf-fm) 38%, transparent));
   --icon-color: var(--hf-ink-2);
   --icon-color-hover: var(--hf-ink);
   --icon-color-focused: var(--hf-ink);
@@ -709,7 +727,7 @@ body:not(.is-mobile) .workspace > :is(.mod-left-split, .mod-right-split) > .work
   box-shadow: 0 0 0 1px rgba(0,0,0,.7), 0 0 0 2px var(--hf-face-hi), inset 0 2px 5px #000;
 }
 .theme-dark .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
-  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--hf-rim), 0 0 9px -1px hsla(var(--accent-h), 90%, 60%, .22), inset 0 2px 5px #000;
+  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--hf-rim), 0 0 9px -1px color-mix(in srgb, var(--hf-fm) 22%, transparent), inset 0 2px 5px #000;
 }
 body.hf-no-ticks .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner { background: var(--hf-glass); }
 .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-spacer { flex: 0 0 0; }
@@ -791,6 +809,34 @@ body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon {
 .theme-dark:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon { filter: brightness(.78); }
 body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon:hover { filter: brightness(1.08); }
 body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon svg { opacity: .85; }
+
+/* ---------- 7b. Windows of their own: Settings, the community lists, and notes moved out of the main window ---------- */
+/* A page cannot draw a shadow outside its window, so these carry their contrast inside it: Settings gets the black glass of the dial for a top bar, and every one a lit rim */
+body.is-popout-modal.is-frameless .titlebar {
+  --text-normal: var(--hf-print); --text-muted: var(--hf-print-2); --text-faint: var(--hf-print-3); --text-accent: var(--hf-fm); --text-accent-hover: #fff; --text-error: var(--hf-red);
+  --icon-color: var(--hf-print-2); --icon-color-hover: #fff; --icon-color-focused: #fff; --icon-color-active: var(--hf-fm); --link-color: var(--hf-fm); --link-external-color: var(--hf-fm);
+  --background-primary: var(--hf-black); --background-primary-alt: #26241f; --background-secondary: #26241f; --background-modifier-hover: rgba(255,255,255,.1); --background-modifier-active-hover: rgba(255,255,255,.14); --background-modifier-border: rgba(255,255,255,.17); --background-modifier-border-hover: rgba(255,255,255,.28); --background-modifier-border-focus: var(--hf-fm); --background-modifier-form-field: #0f0e0d;
+  --interactive-accent: var(--hf-fm); --interactive-normal: #34322e; --interactive-hover: #403d38; --hotkey-background: rgba(255,255,255,.12); --search-icon-color: var(--hf-print-2); --search-clear-button-color: var(--hf-print-2); --caret-color: #fff;
+  --tag-color: var(--hf-am); --tag-background: rgba(255,255,255,.09); --nav-item-color: var(--hf-print-2); --nav-item-color-hover: #fff; --collapse-icon-color: var(--hf-print-2);
+  --color-red: #ff7a64; --color-orange: #f2a24a; --color-yellow: #e6c65c; --color-green: #86d063; --color-cyan: #74c7b8; --color-blue: #8fb6cf; --color-purple: #c0a1cb; --color-pink: #e6939f;
+  --code-normal: var(--hf-print); --code-comment: #96918a; --code-function: #f7d9a8; --code-keyword: #f2a24a; --code-operator: #c9c4b9; --code-property: #8fb6cf; --code-punctuation: #b3aea3; --code-string: #86d063; --code-tag: #ff8b76; --code-value: #d9bbe2; --code-important: #ff8b76;
+  background: linear-gradient(#2b2926, var(--hf-glass) 45%); color: var(--hf-print); border-bottom: 1px solid #000; box-shadow: 0 1px 0 var(--hf-fm), 0 3px 8px rgba(0,0,0,.45); z-index: var(--layer-notice);
+  --icon-color: var(--hf-print); --icon-color-hover: #fff; --background-modifier-hover: rgba(255,255,255,.14);
+}
+body.is-popout-modal.is-frameless .titlebar-inner { color: var(--hf-print-2); }
+body.is-popout-modal.is-frameless.is-focused .titlebar-inner { color: var(--hf-fm); }
+body.is-popout-modal.is-frameless .titlebar-text { display: flex; opacity: 1; font-family: var(--hf-font-panel); font-stretch: 112%; font-weight: 600; letter-spacing: .02em; }
+body.is-popout-modal.is-frameless:not(.is-fullscreen) .titlebar-button-container.mod-right { background: transparent; color: var(--hf-print); }
+body.is-popout-modal.is-frameless .titlebar-button:hover { background: rgba(255,255,255,.16); color: #fff; }
+body.is-popout-modal.is-frameless:is(.mod-linux, .mod-windows):not(.is-fullscreen) .titlebar-button.mod-close { padding-inline-end: 16px; }
+body.is-popout-modal.is-frameless:is(.mod-linux, .mod-windows) .titlebar-button.mod-close:hover { background: #c42b1c; color: #fff; }
+body:is(.is-popout-modal, .is-popout-window):is(.mod-linux, .mod-windows):not(.is-fullscreen, .is-maximized)::after {
+  content: ""; position: fixed; inset: 0; z-index: 10002; pointer-events: none;
+  box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px color-mix(in srgb, var(--hf-fm) 45%, #57534d);
+}
+body:is(.is-popout-modal, .is-popout-window):is(.mod-linux, .mod-windows):not(.is-fullscreen, .is-maximized).is-focused::after { box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px var(--hf-fm); }
+/* Settings inside the main window: there a real shadow is possible */
+body:not(.is-mobile, .is-popout-modal) .modal.mod-sidebar-layout { box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--hf-face-hi), 0 4px 14px rgba(0,0,0,.45), 0 34px 110px 12px rgba(0,0,0,.6); }
 
 /* ---------- 10. Notes ---------- */
 body:not(.hf-heads-plain) :is(.inline-title, .markdown-rendered :is(h1, h2, h3), .cm-s-obsidian .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3)) { font-family: var(--hf-font-panel); font-stretch: 116%; }
@@ -909,6 +955,8 @@ body:not(.hf-no-caps) .metadata-container :is(.metadata-properties-title, .metad
 .canvas-node-container { border-radius: 2px; }
 
 /* ---------- 12. A new tab: the dial itself, with the choices in the middle ---------- */
+/* Obsidian lays this page over the whole tab, the bar with the note's name included: here it starts under that bar */
+.workspace-leaf-content[data-type="empty"] > .view-content { position: relative; }
 @container empty-state (min-width: 430px) {
   .workspace-leaf-content[data-type="empty"] .empty-state-container {
     --text-normal: var(--hf-print); --text-muted: var(--hf-print-2); --text-faint: var(--hf-print-3); --text-accent: var(--hf-fm); --text-accent-hover: #fff; --text-error: var(--hf-red);
@@ -935,13 +983,13 @@ body:not(.hf-no-caps) .metadata-container :is(.metadata-properties-title, .metad
   .workspace-leaf-content[data-type="empty"] .empty-state-action-list { margin-top: 12px; gap: 1px; width: 230px; }
   .workspace-leaf-content[data-type="empty"] .empty-state-action-list > .text-icon-button.mod-pill { color: var(--hf-print); border-radius: 2px; border-color: transparent; padding-block: 7px; }
   .workspace-leaf-content[data-type="empty"] .empty-state-action-list > .text-icon-button:hover { background: rgba(255,255,255,.1); color: var(--hf-fm); }
-  .theme-dark .workspace-leaf-content[data-type="empty"] .empty-state-container { --hf-bezel: #57534d; box-shadow: 0 0 0 1px #000, 0 0 0 7px #4a4742, 0 0 0 8px #000, 0 0 34px 6px hsla(var(--accent-h), 90%, 58%, .16), inset 0 6px 16px #000; background: radial-gradient(circle, #1f1d1b 0 40%, transparent 41%), radial-gradient(circle, #15140f 40%, color-mix(in srgb, var(--hf-fm) 15%, #15140f) 78%, #15140f); }
+  .theme-dark .workspace-leaf-content[data-type="empty"] .empty-state-container { --hf-bezel: #57534d; box-shadow: 0 0 0 1px #000, 0 0 0 7px #4a4742, 0 0 0 8px #000, 0 0 34px 6px color-mix(in srgb, var(--hf-fm) 16%, transparent), inset 0 6px 16px #000; background: radial-gradient(circle, #1f1d1b 0 40%, transparent 41%), radial-gradient(circle, #15140f 40%, color-mix(in srgb, var(--hf-fm) 15%, #15140f) 78%, #15140f); }
 }
 
 /* ---------- 13. Side panes ---------- */
 /* text on bare metal needs a little more contrast than text on the page */
 .mod-sidedock, .modal.mod-sidebar-layout .vertical-tab-header, .community-modal-sidebar { --text-faint: var(--hf-ink-2); --nav-tag-color: var(--hf-ink-2); --setting-group-heading-color: var(--hf-ink-2); }
-.theme-light :is(.mod-sidedock, .modal.mod-sidebar-layout .vertical-tab-header) { --hf-accent-ink: hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 24%)); --hf-green-ink: #26571a; --text-accent: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --nav-item-color-highlighted: var(--hf-accent-ink); --tag-color: var(--hf-green-ink); }
+.theme-light :is(.mod-sidedock, .modal.mod-sidebar-layout .vertical-tab-header) { --hf-accent-ink: var(--hf-own-ink-2, hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 24%))); --hf-green-ink: #26571a; --text-accent: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --nav-item-color-highlighted: var(--hf-accent-ink); --tag-color: var(--hf-green-ink); }
 .vertical-tab-header-group-title { color: var(--hf-ink-2); }
 .nav-files-container { padding-inline: 8px; }
 .nav-folder-title, .nav-folder > .tree-item-self { color: var(--hf-ink); font-weight: 600; }

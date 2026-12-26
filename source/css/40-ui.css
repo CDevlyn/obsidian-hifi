@@ -1,7 +1,7 @@
 /* ---------- 13. Side panes ---------- */
 /* text on bare metal needs a little more contrast than text on the page */
 .mod-sidedock, .modal.mod-sidebar-layout .vertical-tab-header, .community-modal-sidebar { --text-faint: var(--hf-ink-2); --nav-tag-color: var(--hf-ink-2); --setting-group-heading-color: var(--hf-ink-2); }
-.theme-light :is(.mod-sidedock, .modal.mod-sidebar-layout .vertical-tab-header) { --hf-accent-ink: hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 24%)); --hf-green-ink: #26571a; --text-accent: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --nav-item-color-highlighted: var(--hf-accent-ink); --tag-color: var(--hf-green-ink); }
+.theme-light :is(.mod-sidedock, .modal.mod-sidebar-layout .vertical-tab-header) { --hf-accent-ink: var(--hf-own-ink-2, hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 24%))); --hf-green-ink: #26571a; --text-accent: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --nav-item-color-highlighted: var(--hf-accent-ink); --tag-color: var(--hf-green-ink); }
 .vertical-tab-header-group-title { color: var(--hf-ink-2); }
 .nav-files-container { padding-inline: 8px; }
 .nav-folder-title, .nav-folder > .tree-item-self { color: var(--hf-ink); font-weight: 600; }

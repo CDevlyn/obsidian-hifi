@@ -12,7 +12,7 @@ settings:
     -
         id: hf-lamp
         title: Dial lamp
-        description: Color of the lamp behind the tab window. It also sets the accent color, unless you pick your own accent in Appearance.
+        description: Color of the lamp behind the tab window, and the accent color everywhere in HiFi. Obsidian's own accent color in Appearance is not used.
         type: class-select
         allowEmpty: false
         default: hf-lamp-warm
@@ -26,6 +26,16 @@ settings:
             -
                 label: White
                 value: hf-lamp-white
+            -
+                label: Your own color
+                value: hf-lamp-custom
+    -
+        id: hf-lamp-own
+        title: Your own lamp color
+        description: Used when the dial lamp is set to "Your own color". It is made lighter on black glass and darker on a light page, so it stays easy to read.
+        type: variable-color
+        format: hsl-split
+        default: '#f7a145'
     -
         id: hf-one-band
         title: One color for all tabs
@@ -53,56 +63,56 @@ settings:
         default: hf-wood-walnut
         options:
             -
-                label: Walnut, as on the tuner
-                value: hf-wood-walnut
+                label: Aluminum
+                value: hf-wood-aluminum
             -
-                label: Teak
-                value: hf-wood-teak
-            -
-                label: Rosewood
-                value: hf-wood-rosewood
-            -
-                label: Oak
-                value: hf-wood-oak
-            -
-                label: Maple
-                value: hf-wood-maple
-            -
-                label: Cherry
-                value: hf-wood-cherry
+                label: Bakelite
+                value: hf-wood-bakelite
             -
                 label: Black ash
                 value: hf-wood-blackash
             -
-                label: Ebony
-                value: hf-wood-ebony
-            -
                 label: Black paint
                 value: hf-wood-black
             -
-                label: White paint
-                value: hf-wood-white
+                label: Cherry
+                value: hf-wood-cherry
             -
-                label: Red paint
-                value: hf-wood-red
-            -
-                label: Your own color
-                value: hf-wood-custom
-            -
-                label: Smoked glass
-                value: hf-wood-smoked
-            -
-                label: Aluminum
-                value: hf-wood-aluminum
+                label: Ebony
+                value: hf-wood-ebony
             -
                 label: Ivory plastic
                 value: hf-wood-ivory
             -
-                label: Bakelite
-                value: hf-wood-bakelite
+                label: Maple
+                value: hf-wood-maple
+            -
+                label: Oak
+                value: hf-wood-oak
+            -
+                label: Red paint
+                value: hf-wood-red
+            -
+                label: Rosewood
+                value: hf-wood-rosewood
+            -
+                label: Smoked glass
+                value: hf-wood-smoked
+            -
+                label: Teak
+                value: hf-wood-teak
+            -
+                label: Walnut (as on the tuner)
+                value: hf-wood-walnut
+            -
+                label: White paint
+                value: hf-wood-white
+            -
+                label: Your own color
+                value: hf-wood-custom
     -
         id: hf-cabinet-custom
-        title: Your own color
+        title: Your own cabinet color
         description: Used when the finish is set to "Your own color".
         type: variable-color
         format: hex
