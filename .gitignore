@@ -1,0 +1,16 @@
+# System and editor files
+.DS_Store
+Thumbs.db
+.directory
+*~
+*.swp
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Release packages
+*.zip
