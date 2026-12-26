@@ -22,6 +22,14 @@ body {
   --hf-foot-line: 0 -1px 0 var(--hf-groove), 0 -2px 0 var(--hf-groove-hi);
   --hf-foot-shade: inset 0 6px 8px -6px #000;   /* the shadow the metal throws on the black panel, on every part of it */
   --hf-wood: #5f3b24;
+  /* what the sides are made of: --hf-cabinet is the finish, -dim its brightness in dark mode, -ink the ribbon's icons when they stand on it */
+  --hf-cabinet: linear-gradient(90deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.35)), var(--hf-wood-tile) 0 0 / 64px 512px var(--hf-wood);
+  --hf-cabinet-blend: normal, var(--hf-wood-blend, overlay);
+  --hf-cabinet-dim: .72;
+  --hf-cabinet-ink: #f1e5d3;
+  --hf-cabinet-ink-hover: #fff;
+  --hf-cabinet-shade: rgba(0,0,0,.7);
+  --hf-cabinet-custom: #27517a;
 
   /* black control panel and dial glass: the same in both modes, as on the tuner */
   --hf-black: #1b1a18;
@@ -33,7 +41,30 @@ body {
   --hf-ink-red: #b3261a;
 }
 body.hf-wood-teak { --hf-wood: #a4693c; --hf-wood-blend: soft-light; }
+.theme-light.hf-wood-teak { --hf-cabinet-ink: #fff; }
 body.hf-wood-rosewood { --hf-wood: #532a22; }
+body:is(.hf-wood-oak, .hf-wood-maple, .hf-wood-cherry, .hf-wood-blackash, .hf-wood-ebony, .hf-wood-black, .hf-wood-white, .hf-wood-red, .hf-wood-smoked, .hf-wood-aluminum, .hf-wood-ivory, .hf-wood-bakelite, .hf-wood-custom) { --hf-cabinet-blend: normal; }
+body.hf-wood-oak { --hf-cabinet: linear-gradient(90deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.35)), url("@asset(oak.webp)") 0 0 / 64px 512px; --hf-cabinet-dim: 0.62; }
+body.hf-wood-maple { --hf-cabinet: linear-gradient(90deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.35)), url("@asset(maple.webp)") 0 0 / 64px 512px; --hf-cabinet-dim: 0.48; }
+body.hf-wood-cherry { --hf-cabinet: linear-gradient(90deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.35)), url("@asset(cherry.webp)") 0 0 / 64px 512px; }
+body.hf-wood-blackash { --hf-cabinet: linear-gradient(90deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.35)), url("@asset(blackash.webp)") 0 0 / 64px 512px; --hf-cabinet-dim: 0.9; }
+body.hf-wood-ebony { --hf-cabinet: linear-gradient(90deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.35)), url("@asset(ebony.webp)") 0 0 / 64px 512px; --hf-cabinet-dim: 0.86; }
+body.hf-wood-black { --hf-cabinet: linear-gradient(90deg, rgba(0,0,0,.34), transparent 16%, rgba(255,255,255,.1) 30%, transparent 46%, transparent 74%, rgba(0,0,0,.3)), #141312; --hf-cabinet-dim: 1; }
+body.hf-wood-white { --hf-cabinet: linear-gradient(90deg, rgba(0,0,0,.34), transparent 16%, rgba(255,255,255,.6) 30%, transparent 46%, transparent 74%, rgba(0,0,0,.3)), #e9e7e1; --hf-cabinet-dim: 0.48; }
+body.hf-wood-red { --hf-cabinet: linear-gradient(90deg, rgba(0,0,0,.34), transparent 16%, rgba(255,255,255,.13) 30%, transparent 46%, transparent 74%, rgba(0,0,0,.3)), #a3211a; --hf-cabinet-dim: 0.8; }
+body.hf-wood-smoked { --hf-cabinet: linear-gradient(90deg, rgba(255,255,255,.62) 0 1px, rgba(255,255,255,.1) 2px 9%, transparent 10% 90%, rgba(255,255,255,.1) 91%, rgba(255,255,255,.42) calc(100% - 1px)), linear-gradient(168deg, transparent 0 22%, rgba(255,255,255,.17) 22.2% 33%, transparent 33.2% 36%, rgba(255,255,255,.09) 36.2% 39%, transparent 39.2% 70%, rgba(255,255,255,.1) 70.2% 79%, transparent 79.2%), linear-gradient(#3b3835, #211f1d 50%, #312e2b); --hf-cabinet-dim: 1; }
+body.hf-wood-aluminum { --hf-cabinet: linear-gradient(90deg, rgba(0,0,0,.4), rgba(255,255,255,.55) 8%, transparent 24%, transparent 72%, rgba(255,255,255,.4) 90%, rgba(0,0,0,.35)), var(--hf-metal-tile) 0 0 / 256px 128px, #b9b8b4; --hf-cabinet-dim: 0.45; }
+body.hf-wood-ivory { --hf-cabinet: linear-gradient(90deg, rgba(90,70,30,.45), rgba(255,255,255,.75) 14%, rgba(255,255,255,.1) 34%, transparent 70%, rgba(90,70,30,.35)), linear-gradient(#e8dcbf, #dfd0ad); --hf-cabinet-dim: 0.47; }
+body.hf-wood-bakelite { --hf-cabinet: linear-gradient(90deg, rgba(0,0,0,.5), rgba(255,214,170,.42) 14%, rgba(255,200,150,.05) 32%, transparent 68%, rgba(0,0,0,.45)), radial-gradient(ellipse 40px 120px at 30% 20%, #5b2c18, transparent), radial-gradient(ellipse 50px 160px at 70% 55%, #4e2412, transparent), radial-gradient(ellipse 40px 140px at 30% 85%, #5a2a15, transparent), #361609; --hf-cabinet-dim: 0.92; }
+/* a color of your own: glossy like the others, never glaring in dark mode, with icons that turn dark on a light color */
+body.hf-wood-custom { --hf-cabinet-paint: var(--hf-cabinet-custom); --hf-cabinet: linear-gradient(90deg, rgba(0,0,0,.34), transparent 16%, rgba(255,255,255,.16) 30%, transparent 46%, transparent 74%, rgba(0,0,0,.3)), var(--hf-cabinet-paint); --hf-cabinet-dim: 1; }
+.theme-dark.hf-wood-custom { --hf-cabinet-paint: oklch(from var(--hf-cabinet-custom) min(calc(l * .84), .5) calc(c * .84) h); }
+.theme-light.hf-wood-custom { --hf-cabinet-ink: oklch(from var(--hf-cabinet-custom) clamp(.2, (.62 - l) * 1000, .95) .015 h); --hf-cabinet-shade: oklch(from var(--hf-cabinet-custom) 0 0 h / clamp(0, (.62 - l) * 1000, .7)); --hf-cabinet-ink-hover: oklch(from var(--hf-cabinet-custom) clamp(0, (.62 - l) * 1000, 1) 0 h); }
+.theme-light.hf-wood-oak { --hf-cabinet-ink: #1d1409; --hf-cabinet-ink-hover: #000; --hf-cabinet-shade: transparent; }
+.theme-light.hf-wood-maple { --hf-cabinet-ink: #22180b; --hf-cabinet-ink-hover: #000; --hf-cabinet-shade: transparent; }
+.theme-light.hf-wood-white { --hf-cabinet-ink: #1d1b18; --hf-cabinet-ink-hover: #000; --hf-cabinet-shade: transparent; }
+.theme-light.hf-wood-aluminum { --hf-cabinet-ink: #1d1b18; --hf-cabinet-ink-hover: #000; --hf-cabinet-shade: transparent; }
+.theme-light.hf-wood-ivory { --hf-cabinet-ink: #2a2214; --hf-cabinet-ink-hover: #000; --hf-cabinet-shade: transparent; }
 body.hf-sides-none, body.is-mobile { --hf-side: 0px; }
 /* wide: both sides as wide as the slim side plus the ribbon. With the ribbon showing, the ribbon itself fills that room on the left */
 body.hf-sides-wide:not(.is-mobile, .is-popout-window) { --hf-wood-l: var(--hf-wide); --hf-wood-r: var(--hf-wide); --hf-pad-l: var(--hf-wide); }

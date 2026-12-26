@@ -26,14 +26,12 @@ body:not(.is-mobile) .workspace-split.mod-root .view-content { background-color:
 body:not(.is-mobile):not(.hf-sides-none) > .app-container::before,
 body:not(.is-mobile):not(.hf-sides-none) > .app-container::after {
   content: ""; position: absolute; top: 0; bottom: 0; width: var(--hf-wood-l); z-index: 11; pointer-events: none;
-  background-color: var(--hf-wood);
-  background-image: linear-gradient(90deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.35)), var(--hf-wood-tile);
-  background-size: 100% 100%, 64px 512px;
-  background-blend-mode: normal, var(--hf-wood-blend, overlay);
+  background: var(--hf-cabinet);
+  background-blend-mode: var(--hf-cabinet-blend);
 }
 body:not(.is-mobile) > .app-container::before { inset-inline-start: 0; box-shadow: 1px 0 0 rgba(0,0,0,.55), 3px 0 6px rgba(0,0,0,.28); }
 body:not(.is-mobile) > .app-container::after { inset-inline-end: 0; width: var(--hf-wood-r); box-shadow: -1px 0 0 rgba(0,0,0,.55), -3px 0 6px rgba(0,0,0,.28); }
-.theme-dark:not(.is-mobile) > .app-container::before, .theme-dark:not(.is-mobile) > .app-container::after { filter: brightness(.72); }
+.theme-dark:not(.is-mobile) > .app-container::before, .theme-dark:not(.is-mobile) > .app-container::after { filter: brightness(var(--hf-cabinet-dim)); }
 
 /* wide: the ribbon stands on the wood, so the wood goes under the workspace and the metal starts after it */
 body.hf-sides-wide:not(.is-mobile).show-ribbon > .app-container { background-color: var(--hf-metal); }
@@ -41,8 +39,9 @@ body.hf-sides-wide:not(.is-mobile).show-ribbon > .app-container::before { z-inde
 body.hf-sides-wide:not(.is-mobile).show-ribbon > .app-container > .horizontal-main-container > .workspace { background: none; }
 body.hf-sides-wide:not(.is-mobile).show-ribbon > .app-container > .horizontal-main-container > .workspace::before,
 body.hf-sides-wide:not(.is-mobile).show-ribbon > .app-container > .horizontal-main-container > .workspace::after { inset-inline-start: var(--ribbon-width); }
-body.hf-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary { --icon-color: #f1e5d3; --icon-color-hover: #fff; --background-modifier-hover: rgba(0,0,0,.3); }
-body.hf-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary svg { filter: drop-shadow(0 1px 1px rgba(0,0,0,.7)); }
+body.hf-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary { --icon-color: var(--hf-cabinet-ink); --icon-color-hover: var(--hf-cabinet-ink-hover); --background-modifier-hover: rgba(0,0,0,.3); }
+body.theme-light:is(.hf-wood-oak, .hf-wood-maple, .hf-wood-white, .hf-wood-aluminum, .hf-wood-ivory).hf-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary { --background-modifier-hover: rgba(0,0,0,.14); }
+body.hf-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary svg { filter: drop-shadow(0 1px 1px var(--hf-cabinet-shade)); }
 /* macOS puts its window buttons across that corner, so there the wood starts under the top bar */
 body.mod-macos.is-hidden-frameless.hf-sides-wide.show-ribbon:not(.is-mobile, .is-fullscreen) > .app-container::before { top: var(--header-height); }
 

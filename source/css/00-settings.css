@@ -46,13 +46,14 @@ settings:
         collapsed: false
     -
         id: hf-wood
-        title: Wood
+        title: Finish
+        description: What the two sides are made of.
         type: class-select
         allowEmpty: false
         default: hf-wood-walnut
         options:
             -
-                label: Walnut
+                label: Walnut, as on the tuner
                 value: hf-wood-walnut
             -
                 label: Teak
@@ -60,10 +61,56 @@ settings:
             -
                 label: Rosewood
                 value: hf-wood-rosewood
+            -
+                label: Oak
+                value: hf-wood-oak
+            -
+                label: Maple
+                value: hf-wood-maple
+            -
+                label: Cherry
+                value: hf-wood-cherry
+            -
+                label: Black ash
+                value: hf-wood-blackash
+            -
+                label: Ebony
+                value: hf-wood-ebony
+            -
+                label: Black paint
+                value: hf-wood-black
+            -
+                label: White paint
+                value: hf-wood-white
+            -
+                label: Red paint
+                value: hf-wood-red
+            -
+                label: Your own color
+                value: hf-wood-custom
+            -
+                label: Smoked glass
+                value: hf-wood-smoked
+            -
+                label: Aluminum
+                value: hf-wood-aluminum
+            -
+                label: Ivory plastic
+                value: hf-wood-ivory
+            -
+                label: Bakelite
+                value: hf-wood-bakelite
+    -
+        id: hf-cabinet-custom
+        title: Your own color
+        description: Used when the finish is set to "Your own color".
+        type: variable-color
+        format: hex
+        default: '#27517a'
     -
         id: hf-sides
-        title: Wood sides
-        description: Both sides change together. Wide is as wide as the ribbon, which then stands on the wood.
+        title: Sides
+        description: Both sides change together. Wide is as wide as the ribbon, which then stands on the finish.
         type: class-select
         allowEmpty: false
         default: hf-sides-slim
