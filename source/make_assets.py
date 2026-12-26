@@ -9,14 +9,14 @@ def smooth(a,n,axis):
     sh=[1,1]; sh[axis]=-1
     return np.real(np.fft.ifft(F*np.fft.fft(K).reshape(sh),axis=axis))
 def norm(a): a=a-a.mean(); return a/a.std()
-# brushed metal: vertical hairlines, neutral, carried in the alpha channel so it works on any colour
+# brushed metal: vertical hairlines, neutral, carried in the alpha channel so it works on any color
 H,W=256,512
 line=norm(np.tile(rng.normal(size=(1,W)),(H,1)))
 a=line*.62+norm(smooth(rng.normal(size=(H,W)),201,0))*.62+norm(np.tile(smooth(rng.normal(size=(1,W)),21,1),(H,1)))*.3
 a=np.clip(a*9,-26,26)
 im=np.zeros((H,W,4),np.uint8); im[...,:3]=np.where(a[...,None]>0,255,0); im[...,3]=np.abs(a)
 Image.fromarray(im).save(out+'/metal.webp',quality=55,method=6,alpha_quality=60)
-# wood: straight grain, darker pores, slow wander. Grey; the theme colours it.
+# wood: straight grain, darker pores, slow wander. Gray; the theme colors it.
 H,W=1024,128
 y=np.arange(H)/H*2*np.pi; x=np.arange(W)
 wander=6*np.sin(y)+3*np.sin(2*y+1.3)+1.5*np.sin(5*y+.4)
@@ -34,7 +34,7 @@ subprocess.run(['fonttools','varLib.instancer',fonts+'/MonaSans-wdth-wght.ttf','
 subprocess.run(['fonttools','varLib.instancer',fonts+'/SofiaSansExtraCondensed-wght.ttf','wght=500:700','-o','/tmp/sofia.ttf','-q'],check=True)
 from fontTools.ttLib import TTFont
 def rename(path,new):
-    # the first font's licence reserves its name, so changed copies carry this theme's name instead
+    # the first font's license reserves its name, so changed copies carry this theme's name instead
     f=TTFont(path)
     for r in list(f['name'].names):
         if r.nameID in(0,13,14): continue
