@@ -10,8 +10,25 @@ settings:
         level: 1
         collapsed: false
     -
-        id: hf-lamp
+        id: hf-lit
         title: Dial lamp
+        description: Lights the tab window and the dials on the new tab page. Follow system clock lights them from 7 PM to 7 AM, and needs the HiFi Companion plugin.
+        type: class-select
+        allowEmpty: false
+        default: hf-lit-on
+        options:
+            -
+                label: Always on
+                value: hf-lit-on
+            -
+                label: Always off
+                value: hf-lit-off
+            -
+                label: Follow system clock
+                value: hf-lit-clock
+    -
+        id: hf-lamp
+        title: Dial lamp color
         description: Color of the lamp behind the tab window, and the accent color everywhere in HiFi. Obsidian's own accent color in Appearance is not used.
         type: class-select
         allowEmpty: false
@@ -32,7 +49,7 @@ settings:
     -
         id: hf-lamp-own
         title: Your own lamp color
-        description: Used when the dial lamp is set to "Your own color". It is made lighter on black glass and darker on a light page, so it stays easy to read.
+        description: Used when the dial lamp color is set to "Your own color". It is made lighter on black glass and darker on a light page, so it stays easy to read.
         type: variable-color
         format: hsl-split
         default: '#f7a145'
@@ -323,9 +340,14 @@ body.hf-sides-wide.show-ribbon:not(.is-mobile, .is-popout-window) { --hf-pad-l: 
 body {
   --hf-fm: var(--hf-own-lit, hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 58%)));
   --hf-am: #86d063;
-  --hf-glow: transparent;
-  --hf-rim: rgba(255, 255, 255, .16);
+  /* the dial lamp: 1 is on, 0 is off. Every glow is multiplied by it, and with the lamp off the lettering on the dials turns into plain print */
+  --hf-on: 1;
+  --hf-rim: color-mix(in srgb, color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 70%), #fff) calc(16% + var(--hf-on) * 26%), transparent);
+  --hf-dial-fm: color-mix(in srgb, var(--hf-fm) calc(66% + var(--hf-on) * 34%), #b8b2a6);
+  --hf-dial-am: color-mix(in srgb, var(--hf-am) calc(66% + var(--hf-on) * 34%), #b8b2a6);
 }
+/* HiFi Companion marks the page with hifi-day while it is day on your clock. Without it, a lamp that follows the clock stays on */
+body.hf-lit-off, body.hifi-day:not(.hf-lit-on) { --hf-on: 0; }
 body.hf-lamp-green { --hf-am: #5fd8b4; }
 body.hf-lamp-white { --hf-am: #c5dfb6; }
 
@@ -376,8 +398,6 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --hf-green-ink: var(--hf-am);
   --hf-metal-alpha: .42;
   --hf-sheen: rgba(255, 244, 225, .035);
-  --hf-glow: color-mix(in srgb, var(--hf-fm) 55%, transparent);
-  --hf-rim: color-mix(in srgb, color-mix(in srgb, var(--hf-fm) 70%, #fff) 42%, transparent);
   --color-red: #ff7a64; --color-orange: #f2a24a; --color-yellow: #e6c65c; --color-green: #86d063;
   --color-cyan: #74c7b8; --color-blue: #8fb6cf; --color-purple: #c0a1cb; --color-pink: #e6939f;
   --color-red-rgb: 255, 122, 100; --color-orange-rgb: 242, 162, 74; --color-yellow-rgb: 230, 198, 92; --color-green-rgb: 134, 208, 99;
@@ -727,19 +747,19 @@ body:not(.is-mobile) .workspace > :is(.mod-left-split, .mod-right-split) > .work
   box-shadow: 0 0 0 1px rgba(0,0,0,.7), 0 0 0 2px var(--hf-face-hi), inset 0 2px 5px #000;
 }
 .theme-dark .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
-  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--hf-rim), 0 0 9px -1px color-mix(in srgb, var(--hf-fm) 22%, transparent), inset 0 2px 5px #000;
+  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--hf-rim), 0 0 9px -1px color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 22%), transparent), inset 0 2px 5px #000;
 }
 body.hf-no-ticks .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner { background: var(--hf-glass); }
 .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-spacer { flex: 0 0 0; }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
-  --hf-band: var(--hf-am);
+  --hf-band: var(--hf-dial-am);
   --tab-text-color: var(--hf-band); --tab-text-color-focused: var(--hf-band); --tab-text-color-active: var(--hf-band);
   --tab-text-color-focused-active: var(--hf-band); --tab-text-color-focused-active-current: var(--hf-band); --tab-text-color-focused-highlighted: #fff;
   --icon-color: var(--hf-band); --icon-color-hover: var(--hf-band); --background-modifier-hover: rgba(255,255,255,.16); --background-modifier-active-hover: rgba(255,255,255,.16);
   padding: 0; max-width: 260px; border-radius: 0; background: transparent; box-shadow: none; --text-accent: var(--hf-band);
 }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:is([data-type="markdown"], [data-type="empty"]),
-body.hf-one-band .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header { --hf-band: var(--hf-fm); }
+body.hf-one-band .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header { --hf-band: var(--hf-dial-fm); }
 /* the station mark above each name */
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner {
   padding: 9px 6px 0 12px; border-radius: 0; gap: 3px;
@@ -752,8 +772,8 @@ body.hf-no-ticks .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspa
 }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:hover .workspace-tab-header-inner-title { opacity: .95; }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title { opacity: 1; }
-.theme-dark .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title { text-shadow: 0 0 9px color-mix(in srgb, var(--hf-band) 55%, transparent); }
-.theme-dark .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active { background: radial-gradient(ellipse 70% 120% at 40% 60%, color-mix(in srgb, var(--hf-band) 17%, transparent), transparent 100%); }
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title { text-shadow: 0 0 9px color-mix(in srgb, var(--hf-band) calc(var(--hf-on) * 55%), transparent); }
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active { background: radial-gradient(ellipse 70% 120% at 40% 60%, color-mix(in srgb, var(--hf-band) calc(var(--hf-on) * 17%), transparent), transparent 100%); }
 /* the pointer: a white hairline at the station you are tuned to */
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after { display: none; }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before {
@@ -767,10 +787,10 @@ body.hf-no-ticks .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspa
 
 /* stacked tabs: each spine is a strip of the same glass */
 .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header {
-  --hf-band: var(--hf-am); --icon-color: var(--hf-band); --icon-color-hover: #fff; --tab-text-color-focused: var(--hf-band); --background-modifier-hover: rgba(255,255,255,.14); --text-accent: var(--hf-band);
+  --hf-band: var(--hf-dial-am); --icon-color: var(--hf-band); --icon-color-hover: #fff; --tab-text-color-focused: var(--hf-band); --background-modifier-hover: rgba(255,255,255,.14); --text-accent: var(--hf-band);
   background-color: var(--hf-glass); color: var(--hf-band); box-shadow: -1px 0 0 #000, inset 1px 0 0 rgba(255,255,255,.12);
 }
-.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header:is([data-type="markdown"], [data-type="empty"]) { --hf-band: var(--hf-fm); }
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header:is([data-type="markdown"], [data-type="empty"]) { --hf-band: var(--hf-dial-fm); }
 .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-header-inner-title { font-family: var(--hf-font-dial); font-size: 17px; font-weight: 600; letter-spacing: .02em; color: var(--hf-band); }
 .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-header.is-active { box-shadow: -1px 0 0 #000, inset 2px 0 0 #fff; }
 
@@ -810,8 +830,16 @@ body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon {
 body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon:hover { filter: brightness(1.08); }
 body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon svg { opacity: .85; }
 
-/* ---------- 7b. Windows of their own: Settings, the community lists, and notes moved out of the main window ---------- */
-/* A page cannot draw a shadow outside its window, so these carry their contrast inside it: Settings gets the black glass of the dial for a top bar, and every one a lit rim */
+/* ---------- 7b. Settings and the community lists in a window of their own ---------- */
+/* A page cannot draw a shadow outside its window. So this one stands apart by what is inside it: a black glass title bar, between two sides in the cabinet's finish */
+body.is-popout-modal:not(.is-mobile) { --hf-edge: 14px; padding-inline: var(--hf-edge); box-sizing: border-box; }
+body.is-popout-modal:not(.is-mobile)::before, body.is-popout-modal:not(.is-mobile)::after {
+  content: ""; position: fixed; top: 0; bottom: 0; width: var(--hf-edge); z-index: 10002; pointer-events: none;
+  background: var(--hf-cabinet); background-blend-mode: var(--hf-cabinet-blend);
+}
+body.is-popout-modal:not(.is-mobile)::before { left: 0; box-shadow: 1px 0 0 rgba(0,0,0,.55), 3px 0 6px rgba(0,0,0,.28); }
+body.is-popout-modal:not(.is-mobile)::after { right: 0; box-shadow: -1px 0 0 rgba(0,0,0,.55), -3px 0 6px rgba(0,0,0,.28); }
+.theme-dark.is-popout-modal:not(.is-mobile)::before, .theme-dark.is-popout-modal:not(.is-mobile)::after { filter: brightness(var(--hf-cabinet-dim)); }
 body.is-popout-modal.is-frameless .titlebar {
   --text-normal: var(--hf-print); --text-muted: var(--hf-print-2); --text-faint: var(--hf-print-3); --text-accent: var(--hf-fm); --text-accent-hover: #fff; --text-error: var(--hf-red);
   --icon-color: var(--hf-print-2); --icon-color-hover: #fff; --icon-color-focused: #fff; --icon-color-active: var(--hf-fm); --link-color: var(--hf-fm); --link-external-color: var(--hf-fm);
@@ -820,23 +848,28 @@ body.is-popout-modal.is-frameless .titlebar {
   --tag-color: var(--hf-am); --tag-background: rgba(255,255,255,.09); --nav-item-color: var(--hf-print-2); --nav-item-color-hover: #fff; --collapse-icon-color: var(--hf-print-2);
   --color-red: #ff7a64; --color-orange: #f2a24a; --color-yellow: #e6c65c; --color-green: #86d063; --color-cyan: #74c7b8; --color-blue: #8fb6cf; --color-purple: #c0a1cb; --color-pink: #e6939f;
   --code-normal: var(--hf-print); --code-comment: #96918a; --code-function: #f7d9a8; --code-keyword: #f2a24a; --code-operator: #c9c4b9; --code-property: #8fb6cf; --code-punctuation: #b3aea3; --code-string: #86d063; --code-tag: #ff8b76; --code-value: #d9bbe2; --code-important: #ff8b76;
-  background: linear-gradient(#2b2926, var(--hf-glass) 45%); color: var(--hf-print); border-bottom: 1px solid #000; box-shadow: 0 1px 0 var(--hf-fm), 0 3px 8px rgba(0,0,0,.45); z-index: var(--layer-notice);
+  background: linear-gradient(#2b2926, var(--hf-glass) 45%); color: var(--hf-print); border-bottom: 1px solid #000; box-shadow: 0 3px 8px rgba(0,0,0,.35); z-index: var(--layer-notice);
   --icon-color: var(--hf-print); --icon-color-hover: #fff; --background-modifier-hover: rgba(255,255,255,.14);
 }
 body.is-popout-modal.is-frameless .titlebar-inner { color: var(--hf-print-2); }
-body.is-popout-modal.is-frameless.is-focused .titlebar-inner { color: var(--hf-fm); }
+body.is-popout-modal.is-frameless.is-focused .titlebar-inner { color: var(--hf-dial-fm); }
 body.is-popout-modal.is-frameless .titlebar-text { display: flex; opacity: 1; font-family: var(--hf-font-panel); font-stretch: 112%; font-weight: 600; letter-spacing: .02em; }
 body.is-popout-modal.is-frameless:not(.is-fullscreen) .titlebar-button-container.mod-right { background: transparent; color: var(--hf-print); }
 body.is-popout-modal.is-frameless .titlebar-button:hover { background: rgba(255,255,255,.16); color: #fff; }
-body.is-popout-modal.is-frameless:is(.mod-linux, .mod-windows):not(.is-fullscreen) .titlebar-button.mod-close { padding-inline-end: 16px; }
+/* Close still reaches the window's corner, under the finish */
+body.is-popout-modal.is-frameless:is(.mod-linux, .mod-windows):not(.is-fullscreen) .titlebar-button.mod-close { padding-inline-end: calc(16px + var(--hf-edge)); }
 body.is-popout-modal.is-frameless:is(.mod-linux, .mod-windows) .titlebar-button.mod-close:hover { background: #c42b1c; color: #fff; }
-body:is(.is-popout-modal, .is-popout-window):is(.mod-linux, .mod-windows):not(.is-fullscreen, .is-maximized)::after {
-  content: ""; position: fixed; inset: 0; z-index: 10002; pointer-events: none;
-  box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px color-mix(in srgb, var(--hf-fm) 45%, #57534d);
-}
-body:is(.is-popout-modal, .is-popout-window):is(.mod-linux, .mod-windows):not(.is-fullscreen, .is-maximized).is-focused::after { box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px var(--hf-fm); }
+body.mod-macos.is-popout-modal:not(.is-fullscreen) { --traffic-lights-offset-x: 62px; }
 /* Settings inside the main window: there a real shadow is possible */
 body:not(.is-mobile, .is-popout-modal) .modal.mod-sidebar-layout { box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--hf-face-hi), 0 4px 14px rgba(0,0,0,.45), 0 34px 110px 12px rgba(0,0,0,.6); }
+
+/* ---------- 7c. The lamp that follows the clock ---------- */
+/* A theme can't read the time or tell whether a plugin is there, so the note under the setting shows until HiFi Companion marks the page. Style Settings puts data-id on each setting */
+body.hf-lit-clock:not(.hifi-clock) .setting-item[data-id="hf-lit"] .setting-item-description::after {
+  content: "This needs the HiFi Companion plugin. Install it, or turn it on, in Settings > Community plugins. Until then the lamp stays on.";
+  display: block; margin-top: 10px; padding: 10px 14px; border-radius: 3px; background: var(--hf-glass); color: var(--hf-fm); box-shadow: inset 0 0 0 1px var(--hf-fm); font-weight: 600; font-size: 13px; line-height: 1.4;
+}
+body.hf-lit-clock.hifi-companion:not(.hifi-clock) .setting-item[data-id="hf-lit"] .setting-item-description::after { content: "One step left: turn on Follow system clock in Settings > HiFi Companion. Until then the lamp stays on."; }
 
 /* ---------- 10. Notes ---------- */
 body:not(.hf-heads-plain) :is(.inline-title, .markdown-rendered :is(h1, h2, h3), .cm-s-obsidian .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3)) { font-family: var(--hf-font-panel); font-stretch: 116%; }
@@ -947,7 +980,7 @@ body:not(.hf-no-caps) .metadata-container :is(.metadata-properties-title, .metad
 
 /* ---------- 11. Graph and canvas ---------- */
 .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) .view-content, .workspace-split.mod-root .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) .view-content {
-  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--hf-fm) 5%, #22201d), var(--hf-glass) 70%);
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 5%), #22201d), var(--hf-glass) 70%);
 }
 .graph-controls { background: var(--hf-face); border: 1px solid var(--hf-groove); box-shadow: 0 0 0 1px var(--hf-face-hi), var(--shadow-s); border-radius: 3px; }
 .graph-controls.is-close { background: transparent; border-color: transparent; box-shadow: none; --icon-color: var(--hf-print); --icon-color-hover: #fff; --background-modifier-hover: rgba(255,255,255,.14); }
@@ -968,7 +1001,7 @@ body:not(.hf-no-caps) .metadata-container :is(.metadata-properties-title, .metad
   --code-normal: var(--hf-print); --code-comment: #96918a; --code-function: #f7d9a8; --code-keyword: #f2a24a; --code-operator: #c9c4b9; --code-property: #8fb6cf; --code-punctuation: #b3aea3; --code-string: #86d063; --code-tag: #ff8b76; --code-value: #d9bbe2; --code-important: #ff8b76;
     --hf-d: 392px;
     position: relative; box-sizing: border-box; width: var(--hf-d); height: var(--hf-d); max-height: none; margin: 0; padding: 56px 70px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--hf-print);
-    background: radial-gradient(circle, #1f1d1b 0 40%, var(--hf-glass) 41%);
+    background: radial-gradient(circle, #1f1d1b 0 40%, transparent 41%), radial-gradient(circle, #15140f 40%, color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 24%), #15140f) 78%, #15140f);
     box-shadow: 0 0 0 1px #000, 0 0 0 2px #fff, 0 0 0 8px var(--hf-bezel, #c5c3bd), 0 0 0 9px #fff, 0 0 0 10px rgba(0,0,0,.4), 0 5px 14px 9px rgba(0,0,0,.2), inset 0 6px 16px #000;
   }
   .workspace-leaf-content[data-type="empty"] .empty-state-container::before {
@@ -983,7 +1016,7 @@ body:not(.hf-no-caps) .metadata-container :is(.metadata-properties-title, .metad
   .workspace-leaf-content[data-type="empty"] .empty-state-action-list { margin-top: 12px; gap: 1px; width: 230px; }
   .workspace-leaf-content[data-type="empty"] .empty-state-action-list > .text-icon-button.mod-pill { color: var(--hf-print); border-radius: 2px; border-color: transparent; padding-block: 7px; }
   .workspace-leaf-content[data-type="empty"] .empty-state-action-list > .text-icon-button:hover { background: rgba(255,255,255,.1); color: var(--hf-fm); }
-  .theme-dark .workspace-leaf-content[data-type="empty"] .empty-state-container { --hf-bezel: #57534d; box-shadow: 0 0 0 1px #000, 0 0 0 7px #4a4742, 0 0 0 8px #000, 0 0 34px 6px color-mix(in srgb, var(--hf-fm) 16%, transparent), inset 0 6px 16px #000; background: radial-gradient(circle, #1f1d1b 0 40%, transparent 41%), radial-gradient(circle, #15140f 40%, color-mix(in srgb, var(--hf-fm) 15%, #15140f) 78%, #15140f); }
+  .theme-dark .workspace-leaf-content[data-type="empty"] .empty-state-container { --hf-bezel: #57534d; box-shadow: 0 0 0 1px #000, 0 0 0 7px #4a4742, 0 0 0 8px #000, 0 0 34px 6px color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 16%), transparent), inset 0 6px 16px #000; background: radial-gradient(circle, #1f1d1b 0 40%, transparent 41%), radial-gradient(circle, #15140f 40%, color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 15%), #15140f) 78%, #15140f); }
 }
 
 /* ---------- 13. Side panes ---------- */
@@ -997,7 +1030,7 @@ body:not(.hf-no-caps) .metadata-container :is(.metadata-properties-title, .metad
 .tree-item-self.is-active .tree-item-flair { color: inherit; }
 .tree-item-self.is-active { --nav-item-color-active: var(--hf-print); --nav-item-background-active: var(--hf-glass); --nav-item-color-selected: var(--hf-print); --nav-item-background-selected: var(--hf-glass); --nav-item-color-hover: var(--hf-print); --nav-item-background-hover: var(--hf-glass); box-shadow: 0 0 0 1px rgba(0,0,0,.65), inset 0 2px 4px #000; --icon-color: var(--hf-print-2); --nav-tag-color: var(--hf-print-2); }
 .nav-file-title.is-active, .tree-item-self.is-active.is-clickable { background-image: linear-gradient(#fff, #fff); background-size: 2px 100%; background-position: 8px 0; background-repeat: no-repeat; }
-.theme-dark .tree-item-self.is-active { --nav-item-color-active: var(--hf-fm); --nav-item-color-selected: var(--hf-fm); --nav-item-color-hover: var(--hf-fm); text-shadow: 0 0 9px color-mix(in srgb, var(--hf-fm) 45%, transparent); }
+.theme-dark .tree-item-self.is-active { --nav-item-color-active: var(--hf-fm); --nav-item-color-selected: var(--hf-fm); --nav-item-color-hover: var(--hf-fm); text-shadow: 0 0 9px color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 45%), transparent); }
 .nav-file-tag { font-family: var(--hf-font-panel); font-stretch: 118%; letter-spacing: .05em; background: transparent; box-shadow: inset 0 0 0 1px currentColor; padding: 1px 4px; }
 .tree-item-flair { color: var(--hf-ink-2); font-family: var(--hf-font-dial); font-size: 14px; font-weight: 500; letter-spacing: .03em; }
 .mod-sidedock .nav-header { padding: 4px 8px 6px; }

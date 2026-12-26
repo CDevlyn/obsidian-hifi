@@ -10,8 +10,25 @@ settings:
         level: 1
         collapsed: false
     -
-        id: hf-lamp
+        id: hf-lit
         title: Dial lamp
+        description: Lights the tab window and the dials on the new tab page. Follow system clock lights them from 7 PM to 7 AM, and needs the HiFi Companion plugin.
+        type: class-select
+        allowEmpty: false
+        default: hf-lit-on
+        options:
+            -
+                label: Always on
+                value: hf-lit-on
+            -
+                label: Always off
+                value: hf-lit-off
+            -
+                label: Follow system clock
+                value: hf-lit-clock
+    -
+        id: hf-lamp
+        title: Dial lamp color
         description: Color of the lamp behind the tab window, and the accent color everywhere in HiFi. Obsidian's own accent color in Appearance is not used.
         type: class-select
         allowEmpty: false
@@ -32,7 +49,7 @@ settings:
     -
         id: hf-lamp-own
         title: Your own lamp color
-        description: Used when the dial lamp is set to "Your own color". It is made lighter on black glass and darker on a light page, so it stays easy to read.
+        description: Used when the dial lamp color is set to "Your own color". It is made lighter on black glass and darker on a light page, so it stays easy to read.
         type: variable-color
         format: hsl-split
         default: '#f7a145'

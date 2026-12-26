@@ -85,9 +85,14 @@ body.hf-sides-wide.show-ribbon:not(.is-mobile, .is-popout-window) { --hf-pad-l: 
 body {
   --hf-fm: var(--hf-own-lit, hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 58%)));
   --hf-am: #86d063;
-  --hf-glow: transparent;
-  --hf-rim: rgba(255, 255, 255, .16);
+  /* the dial lamp: 1 is on, 0 is off. Every glow is multiplied by it, and with the lamp off the lettering on the dials turns into plain print */
+  --hf-on: 1;
+  --hf-rim: color-mix(in srgb, color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 70%), #fff) calc(16% + var(--hf-on) * 26%), transparent);
+  --hf-dial-fm: color-mix(in srgb, var(--hf-fm) calc(66% + var(--hf-on) * 34%), #b8b2a6);
+  --hf-dial-am: color-mix(in srgb, var(--hf-am) calc(66% + var(--hf-on) * 34%), #b8b2a6);
 }
+/* HiFi Companion marks the page with hifi-day while it is day on your clock. Without it, a lamp that follows the clock stays on */
+body.hf-lit-off, body.hifi-day:not(.hf-lit-on) { --hf-on: 0; }
 body.hf-lamp-green { --hf-am: #5fd8b4; }
 body.hf-lamp-white { --hf-am: #c5dfb6; }
 
@@ -138,8 +143,6 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --hf-green-ink: var(--hf-am);
   --hf-metal-alpha: .42;
   --hf-sheen: rgba(255, 244, 225, .035);
-  --hf-glow: color-mix(in srgb, var(--hf-fm) 55%, transparent);
-  --hf-rim: color-mix(in srgb, color-mix(in srgb, var(--hf-fm) 70%, #fff) 42%, transparent);
   --color-red: #ff7a64; --color-orange: #f2a24a; --color-yellow: #e6c65c; --color-green: #86d063;
   --color-cyan: #74c7b8; --color-blue: #8fb6cf; --color-purple: #c0a1cb; --color-pink: #e6939f;
   --color-red-rgb: 255, 122, 100; --color-orange-rgb: 242, 162, 74; --color-yellow-rgb: 230, 198, 92; --color-green-rgb: 134, 208, 99;

@@ -124,19 +124,19 @@ body:not(.is-mobile) .workspace > :is(.mod-left-split, .mod-right-split) > .work
   box-shadow: 0 0 0 1px rgba(0,0,0,.7), 0 0 0 2px var(--hf-face-hi), inset 0 2px 5px #000;
 }
 .theme-dark .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
-  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--hf-rim), 0 0 9px -1px color-mix(in srgb, var(--hf-fm) 22%, transparent), inset 0 2px 5px #000;
+  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--hf-rim), 0 0 9px -1px color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 22%), transparent), inset 0 2px 5px #000;
 }
 body.hf-no-ticks .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner { background: var(--hf-glass); }
 .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-spacer { flex: 0 0 0; }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
-  --hf-band: var(--hf-am);
+  --hf-band: var(--hf-dial-am);
   --tab-text-color: var(--hf-band); --tab-text-color-focused: var(--hf-band); --tab-text-color-active: var(--hf-band);
   --tab-text-color-focused-active: var(--hf-band); --tab-text-color-focused-active-current: var(--hf-band); --tab-text-color-focused-highlighted: #fff;
   --icon-color: var(--hf-band); --icon-color-hover: var(--hf-band); --background-modifier-hover: rgba(255,255,255,.16); --background-modifier-active-hover: rgba(255,255,255,.16);
   padding: 0; max-width: 260px; border-radius: 0; background: transparent; box-shadow: none; --text-accent: var(--hf-band);
 }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:is([data-type="markdown"], [data-type="empty"]),
-body.hf-one-band .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header { --hf-band: var(--hf-fm); }
+body.hf-one-band .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header { --hf-band: var(--hf-dial-fm); }
 /* the station mark above each name */
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner {
   padding: 9px 6px 0 12px; border-radius: 0; gap: 3px;
@@ -149,8 +149,8 @@ body.hf-no-ticks .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspa
 }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:hover .workspace-tab-header-inner-title { opacity: .95; }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title { opacity: 1; }
-.theme-dark .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title { text-shadow: 0 0 9px color-mix(in srgb, var(--hf-band) 55%, transparent); }
-.theme-dark .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active { background: radial-gradient(ellipse 70% 120% at 40% 60%, color-mix(in srgb, var(--hf-band) 17%, transparent), transparent 100%); }
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title { text-shadow: 0 0 9px color-mix(in srgb, var(--hf-band) calc(var(--hf-on) * 55%), transparent); }
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active { background: radial-gradient(ellipse 70% 120% at 40% 60%, color-mix(in srgb, var(--hf-band) calc(var(--hf-on) * 17%), transparent), transparent 100%); }
 /* the pointer: a white hairline at the station you are tuned to */
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after { display: none; }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before {
@@ -164,10 +164,10 @@ body.hf-no-ticks .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspa
 
 /* stacked tabs: each spine is a strip of the same glass */
 .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header {
-  --hf-band: var(--hf-am); --icon-color: var(--hf-band); --icon-color-hover: #fff; --tab-text-color-focused: var(--hf-band); --background-modifier-hover: rgba(255,255,255,.14); --text-accent: var(--hf-band);
+  --hf-band: var(--hf-dial-am); --icon-color: var(--hf-band); --icon-color-hover: #fff; --tab-text-color-focused: var(--hf-band); --background-modifier-hover: rgba(255,255,255,.14); --text-accent: var(--hf-band);
   background-color: var(--hf-glass); color: var(--hf-band); box-shadow: -1px 0 0 #000, inset 1px 0 0 rgba(255,255,255,.12);
 }
-.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header:is([data-type="markdown"], [data-type="empty"]) { --hf-band: var(--hf-fm); }
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header:is([data-type="markdown"], [data-type="empty"]) { --hf-band: var(--hf-dial-fm); }
 .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-header-inner-title { font-family: var(--hf-font-dial); font-size: 17px; font-weight: 600; letter-spacing: .02em; color: var(--hf-band); }
 .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-header.is-active { box-shadow: -1px 0 0 #000, inset 2px 0 0 #fff; }
 
@@ -207,24 +207,37 @@ body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon {
 body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon:hover { filter: brightness(1.08); }
 body:not(.is-mobile) .mod-root .workspace-tab-header-new-tab .clickable-icon svg { opacity: .85; }
 
-/* ---------- 7b. Windows of their own: Settings, the community lists, and notes moved out of the main window ---------- */
-/* A page cannot draw a shadow outside its window, so these carry their contrast inside it: Settings gets the black glass of the dial for a top bar, and every one a lit rim */
+/* ---------- 7b. Settings and the community lists in a window of their own ---------- */
+/* A page cannot draw a shadow outside its window. So this one stands apart by what is inside it: a black glass title bar, between two sides in the cabinet's finish */
+body.is-popout-modal:not(.is-mobile) { --hf-edge: 14px; padding-inline: var(--hf-edge); box-sizing: border-box; }
+body.is-popout-modal:not(.is-mobile)::before, body.is-popout-modal:not(.is-mobile)::after {
+  content: ""; position: fixed; top: 0; bottom: 0; width: var(--hf-edge); z-index: 10002; pointer-events: none;
+  background: var(--hf-cabinet); background-blend-mode: var(--hf-cabinet-blend);
+}
+body.is-popout-modal:not(.is-mobile)::before { left: 0; box-shadow: 1px 0 0 rgba(0,0,0,.55), 3px 0 6px rgba(0,0,0,.28); }
+body.is-popout-modal:not(.is-mobile)::after { right: 0; box-shadow: -1px 0 0 rgba(0,0,0,.55), -3px 0 6px rgba(0,0,0,.28); }
+.theme-dark.is-popout-modal:not(.is-mobile)::before, .theme-dark.is-popout-modal:not(.is-mobile)::after { filter: brightness(var(--hf-cabinet-dim)); }
 body.is-popout-modal.is-frameless .titlebar {
   @glass;
-  background: linear-gradient(#2b2926, var(--hf-glass) 45%); color: var(--hf-print); border-bottom: 1px solid #000; box-shadow: 0 1px 0 var(--hf-fm), 0 3px 8px rgba(0,0,0,.45); z-index: var(--layer-notice);
+  background: linear-gradient(#2b2926, var(--hf-glass) 45%); color: var(--hf-print); border-bottom: 1px solid #000; box-shadow: 0 3px 8px rgba(0,0,0,.35); z-index: var(--layer-notice);
   --icon-color: var(--hf-print); --icon-color-hover: #fff; --background-modifier-hover: rgba(255,255,255,.14);
 }
 body.is-popout-modal.is-frameless .titlebar-inner { color: var(--hf-print-2); }
-body.is-popout-modal.is-frameless.is-focused .titlebar-inner { color: var(--hf-fm); }
+body.is-popout-modal.is-frameless.is-focused .titlebar-inner { color: var(--hf-dial-fm); }
 body.is-popout-modal.is-frameless .titlebar-text { display: flex; opacity: 1; font-family: var(--hf-font-panel); font-stretch: 112%; font-weight: 600; letter-spacing: .02em; }
 body.is-popout-modal.is-frameless:not(.is-fullscreen) .titlebar-button-container.mod-right { background: transparent; color: var(--hf-print); }
 body.is-popout-modal.is-frameless .titlebar-button:hover { background: rgba(255,255,255,.16); color: #fff; }
-body.is-popout-modal.is-frameless:is(.mod-linux, .mod-windows):not(.is-fullscreen) .titlebar-button.mod-close { padding-inline-end: 16px; }
+/* Close still reaches the window's corner, under the finish */
+body.is-popout-modal.is-frameless:is(.mod-linux, .mod-windows):not(.is-fullscreen) .titlebar-button.mod-close { padding-inline-end: calc(16px + var(--hf-edge)); }
 body.is-popout-modal.is-frameless:is(.mod-linux, .mod-windows) .titlebar-button.mod-close:hover { background: #c42b1c; color: #fff; }
-body:is(.is-popout-modal, .is-popout-window):is(.mod-linux, .mod-windows):not(.is-fullscreen, .is-maximized)::after {
-  content: ""; position: fixed; inset: 0; z-index: 10002; pointer-events: none;
-  box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px color-mix(in srgb, var(--hf-fm) 45%, #57534d);
-}
-body:is(.is-popout-modal, .is-popout-window):is(.mod-linux, .mod-windows):not(.is-fullscreen, .is-maximized).is-focused::after { box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px var(--hf-fm); }
+body.mod-macos.is-popout-modal:not(.is-fullscreen) { --traffic-lights-offset-x: 62px; }
 /* Settings inside the main window: there a real shadow is possible */
 body:not(.is-mobile, .is-popout-modal) .modal.mod-sidebar-layout { box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--hf-face-hi), 0 4px 14px rgba(0,0,0,.45), 0 34px 110px 12px rgba(0,0,0,.6); }
+
+/* ---------- 7c. The lamp that follows the clock ---------- */
+/* A theme can't read the time or tell whether a plugin is there, so the note under the setting shows until HiFi Companion marks the page. Style Settings puts data-id on each setting */
+body.hf-lit-clock:not(.hifi-clock) .setting-item[data-id="hf-lit"] .setting-item-description::after {
+  content: "This needs the HiFi Companion plugin. Install it, or turn it on, in Settings > Community plugins. Until then the lamp stays on.";
+  display: block; margin-top: 10px; padding: 10px 14px; border-radius: 3px; background: var(--hf-glass); color: var(--hf-fm); box-shadow: inset 0 0 0 1px var(--hf-fm); font-weight: 600; font-size: 13px; line-height: 1.4;
+}
+body.hf-lit-clock.hifi-companion:not(.hifi-clock) .setting-item[data-id="hf-lit"] .setting-item-description::after { content: "One step left: turn on Follow system clock in Settings > HiFi Companion. Until then the lamp stays on."; }

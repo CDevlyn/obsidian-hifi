@@ -95,7 +95,7 @@ body:not(.hf-no-caps) .metadata-container :is(.metadata-properties-title, .metad
 
 /* ---------- 11. Graph and canvas ---------- */
 .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) .view-content, .workspace-split.mod-root .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) .view-content {
-  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--hf-fm) 5%, #22201d), var(--hf-glass) 70%);
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 5%), #22201d), var(--hf-glass) 70%);
 }
 .graph-controls { background: var(--hf-face); border: 1px solid var(--hf-groove); box-shadow: 0 0 0 1px var(--hf-face-hi), var(--shadow-s); border-radius: 3px; }
 .graph-controls.is-close { background: transparent; border-color: transparent; box-shadow: none; --icon-color: var(--hf-print); --icon-color-hover: #fff; --background-modifier-hover: rgba(255,255,255,.14); }
@@ -110,7 +110,7 @@ body:not(.hf-no-caps) .metadata-container :is(.metadata-properties-title, .metad
     @glass;
     --hf-d: 392px;
     position: relative; box-sizing: border-box; width: var(--hf-d); height: var(--hf-d); max-height: none; margin: 0; padding: 56px 70px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--hf-print);
-    background: radial-gradient(circle, #1f1d1b 0 40%, var(--hf-glass) 41%);
+    background: radial-gradient(circle, #1f1d1b 0 40%, transparent 41%), radial-gradient(circle, #15140f 40%, color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 24%), #15140f) 78%, #15140f);
     box-shadow: 0 0 0 1px #000, 0 0 0 2px #fff, 0 0 0 8px var(--hf-bezel, #c5c3bd), 0 0 0 9px #fff, 0 0 0 10px rgba(0,0,0,.4), 0 5px 14px 9px rgba(0,0,0,.2), inset 0 6px 16px #000;
   }
   .workspace-leaf-content[data-type="empty"] .empty-state-container::before {
@@ -125,5 +125,5 @@ body:not(.hf-no-caps) .metadata-container :is(.metadata-properties-title, .metad
   .workspace-leaf-content[data-type="empty"] .empty-state-action-list { margin-top: 12px; gap: 1px; width: 230px; }
   .workspace-leaf-content[data-type="empty"] .empty-state-action-list > .text-icon-button.mod-pill { color: var(--hf-print); border-radius: 2px; border-color: transparent; padding-block: 7px; }
   .workspace-leaf-content[data-type="empty"] .empty-state-action-list > .text-icon-button:hover { background: rgba(255,255,255,.1); color: var(--hf-fm); }
-  .theme-dark .workspace-leaf-content[data-type="empty"] .empty-state-container { --hf-bezel: #57534d; box-shadow: 0 0 0 1px #000, 0 0 0 7px #4a4742, 0 0 0 8px #000, 0 0 34px 6px color-mix(in srgb, var(--hf-fm) 16%, transparent), inset 0 6px 16px #000; background: radial-gradient(circle, #1f1d1b 0 40%, transparent 41%), radial-gradient(circle, #15140f 40%, color-mix(in srgb, var(--hf-fm) 15%, #15140f) 78%, #15140f); }
+  .theme-dark .workspace-leaf-content[data-type="empty"] .empty-state-container { --hf-bezel: #57534d; box-shadow: 0 0 0 1px #000, 0 0 0 7px #4a4742, 0 0 0 8px #000, 0 0 34px 6px color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 16%), transparent), inset 0 6px 16px #000; background: radial-gradient(circle, #1f1d1b 0 40%, transparent 41%), radial-gradient(circle, #15140f 40%, color-mix(in srgb, var(--hf-fm) calc(var(--hf-on) * 15%), #15140f) 78%, #15140f); }
 }
