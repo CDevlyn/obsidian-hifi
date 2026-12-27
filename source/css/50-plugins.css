@@ -32,7 +32,6 @@ body:not(.hf-own-fta):is(.theme-light, .theme-dark), body:not(.hf-own-fta):is(.t
   --oz-fta-folder-pane-file-name-color: var(--hf-ink); --oz-fta-all-panes-active-text-color: var(--hf-accent-ink);
 }
 body:not(.hf-own-fta) .workspace-leaf-content[data-type="file-tree-view"] :is(.oz-folders-action-items, .oz-flex-container, .file-tree-header-fixed) { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-body:not(.hf-own-fta) .oz-folder-name.is-folder-active { color: var(--hf-accent-ink) !important; }
 body:not(.hf-own-fta) .oz-file-tree-header { font-family: var(--hf-font-panel); font-stretch: 118%; font-size: 12px; letter-spacing: .05em; }
 body:not(.hf-own-fta) .oz-nav-file { border-bottom-color: color-mix(in srgb, var(--hf-ink) 14%, transparent); border-radius: 0; }
 body:not(.hf-own-fta) :is(.oz-folder-element, .oz-nav-file):hover { background-color: var(--background-modifier-hover); }
@@ -58,10 +57,7 @@ body:not(.hf-own-omni) .omnisearch-modal .omnisearch-result__title { font-weight
 body:not(.hf-own-omni) .omnisearch-modal .suggestion-item.is-selected .omnisearch-result__title { color: var(--hf-fm); }
 body:not(.hf-own-omni) .omnisearch-modal :is(.omnisearch-result__counter, .omnisearch-result__folder-path) { font-family: var(--hf-font-dial); font-size: 14px; letter-spacing: .03em; color: var(--hf-print-2); }
 body:not(.hf-own-omni) .omnisearch-modal .omnisearch-result__body { color: var(--hf-print-2); }
-body:not(.hf-own-omni) .omnisearch-default-highlight { text-decoration-color: var(--hf-fm); text-decoration-thickness: 2px; }
-
-/* Supercharged Links: its own colors win; the theme only keeps the underline quiet */
-.data-link-text, .data-link-icon, .data-link-icon-after { text-decoration-thickness: 1px; }
+body:not(.hf-own-omni) .omnisearch-default-highlight { --text-highlight-bg: var(--hf-fm); text-decoration-thickness: 2px; }
 
 /* Pretty Properties: square pills, its own colors kept */
 body:not(.hf-own-pp) .metadata-container .multi-select-pill, body:not(.hf-own-pp) [data-property-pill-value] { border-radius: 2px; }

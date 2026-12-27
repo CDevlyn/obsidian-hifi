@@ -70,20 +70,25 @@ body.hf-sides-none, body.is-mobile { --hf-side: 0px; }
 body.hf-sides-wide:not(.is-mobile, .is-popout-window) { --hf-wood-l: var(--hf-wide); --hf-wood-r: var(--hf-wide); --hf-pad-l: var(--hf-wide); }
 body.hf-sides-wide.show-ribbon:not(.is-mobile, .is-popout-window) { --hf-pad-l: var(--hf-side); }
 
-/* the lamp is the accent color. Obsidian writes the accent picked in Appearance straight onto the page, so only !important keeps the lamp in charge */
-.theme-dark, .theme-light { --accent-h: 31 !important; --accent-s: 92% !important; --accent-l: 62% !important; }
-.theme-dark.hf-lamp-green, .theme-light.hf-lamp-green { --accent-h: 142 !important; --accent-s: 62% !important; --accent-l: 60% !important; }
-.theme-dark.hf-lamp-white, .theme-light.hf-lamp-white { --accent-h: 36 !important; --accent-s: 62% !important; --accent-l: 78% !important; }
+/* the lamp is the accent color. Obsidian writes the accent picked in Appearance straight onto the page, over anything a theme says there.
+   So the lamp has names of its own, and everything on the page gets its accent from those */
+.theme-dark, .theme-light { --hf-lamp-h: 31; --hf-lamp-s: 92%; --hf-lamp-l: 62%; }
+.theme-dark.hf-lamp-green, .theme-light.hf-lamp-green { --hf-lamp-h: 142; --hf-lamp-s: 62%; --hf-lamp-l: 60%; }
+.theme-dark.hf-lamp-white, .theme-light.hf-lamp-white { --hf-lamp-h: 36; --hf-lamp-s: 62%; --hf-lamp-l: 78%; }
+.theme-dark, .theme-light, body > * { --accent-h: var(--hf-lamp-h); --accent-s: var(--hf-lamp-s); --accent-l: var(--hf-lamp-l); }
+.theme-dark, .theme-light { --color-accent-hsl: var(--hf-lamp-h), var(--hf-lamp-s), var(--hf-lamp-l); --color-accent: hsl(var(--color-accent-hsl)); }
+.theme-light { --color-accent-1: hsl(calc(var(--hf-lamp-h) - 1), calc(var(--hf-lamp-s) * 1.01), calc(var(--hf-lamp-l) * 1.075)); --color-accent-2: hsl(calc(var(--hf-lamp-h) - 3), calc(var(--hf-lamp-s) * 1.02), calc(var(--hf-lamp-l) * 1.15)); }
+.theme-dark { --color-accent-1: hsl(calc(var(--hf-lamp-h) - 3), calc(var(--hf-lamp-s) * 1.02), calc(var(--hf-lamp-l) * 1.15)); --color-accent-2: hsl(calc(var(--hf-lamp-h) - 5), calc(var(--hf-lamp-s) * 1.05), calc(var(--hf-lamp-l) * 1.29)); }
 /* a lamp color of your own: kept light on the black glass and dark on a light page, whatever color it is. Without it these are empty, and the lamps' own values below are used */
 .theme-dark.hf-lamp-custom, .theme-light.hf-lamp-custom {
-  --accent-h: var(--hf-lamp-own-h, 31) !important; --accent-s: var(--hf-lamp-own-s, 92%) !important; --accent-l: var(--hf-lamp-own-l, 62%) !important;
-  --hf-own: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --hf-lamp-h: var(--hf-lamp-own-h, 31); --hf-lamp-s: var(--hf-lamp-own-s, 92%); --hf-lamp-l: var(--hf-lamp-own-l, 62%);
+  --hf-own: hsl(var(--hf-lamp-h) var(--hf-lamp-s) var(--hf-lamp-l));
   --hf-own-lit: oklch(from var(--hf-own) max(l, .77) min(c, .19) h); --hf-own-lit-2: oklch(from var(--hf-own) max(l, .85) min(c, .15) h);
   --hf-own-mark: color-mix(in srgb, var(--hf-own-lit) 30%, transparent);
   --hf-own-ink: oklch(from var(--hf-own) min(l, .43) min(c, .16) h); --hf-own-ink-2: oklch(from var(--hf-own) min(l, .34) min(c, .13) h);
 }
 body {
-  --hf-fm: var(--hf-own-lit, hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 58%)));
+  --hf-fm: var(--hf-own-lit, hsl(var(--hf-lamp-h), var(--hf-lamp-s), max(var(--hf-lamp-l), 58%)));
   --hf-am: #86d063;
   /* the dial lamp: 1 is on, 0 is off. Every glow is multiplied by it, and with the lamp off the lettering on the dials turns into plain print */
   --hf-on: 1;
@@ -108,8 +113,8 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --hf-ink: #1d1b18;
   --hf-ink-2: #514e48;
   --hf-ink-3: #66625a;
-  --hf-accent-ink: var(--hf-own-ink, hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 29%)));
-  --hf-accent-ink-2: var(--hf-own-ink-2, hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 22%)));
+  --hf-accent-ink: var(--hf-own-ink, hsl(var(--hf-lamp-h), var(--hf-lamp-s), min(var(--hf-lamp-l), 29%)));
+  --hf-accent-ink-2: var(--hf-own-ink-2, hsl(var(--hf-lamp-h), var(--hf-lamp-s), min(var(--hf-lamp-l), 22%)));
   --hf-green-ink: #2f6a1f;
   --hf-metal-alpha: .8;
   --hf-sheen: rgba(255, 255, 255, .34);
@@ -124,7 +129,7 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --shadow-s: 0 1px 2px rgba(30, 26, 20, .2), 0 8px 24px rgba(30, 26, 20, .22);
   --shadow-l: 0 2px 6px rgba(30, 26, 20, .22), 0 24px 70px rgba(30, 26, 20, .34);
   --background-modifier-cover: rgba(60, 56, 50, .42);
-  --text-on-accent: #ffffff !important;
+  --text-on-accent: #ffffff; --text-on-accent-inverted: #ffffff;   /* Obsidian swaps in the second one for a light accent picked in Appearance */
 }
 /* ---------- 4. Evening: lamp on, metal dim ---------- */
 .theme-dark {
@@ -139,7 +144,7 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --hf-ink-2: #b1aba0;
   --hf-ink-3: #918b80;
   --hf-accent-ink: var(--hf-fm);
-  --hf-accent-ink-2: var(--hf-own-lit-2, hsl(var(--accent-h), var(--accent-s), max(calc(var(--accent-l) + 12%), 70%)));
+  --hf-accent-ink-2: var(--hf-own-lit-2, hsl(var(--hf-lamp-h), var(--hf-lamp-s), max(calc(var(--hf-lamp-l) + 12%), 70%)));
   --hf-green-ink: var(--hf-am);
   --hf-metal-alpha: .42;
   --hf-sheen: rgba(255, 244, 225, .035);
@@ -154,16 +159,16 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --shadow-s: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 28px rgba(0, 0, 0, .5);
   --shadow-l: 0 2px 6px rgba(0, 0, 0, .5), 0 26px 80px rgba(0, 0, 0, .66);
   --background-modifier-cover: rgba(8, 7, 6, .6);
-  --text-on-accent: #1b1207 !important;
+  --text-on-accent: #1b1207; --text-on-accent-inverted: #1b1207;   /* Obsidian swaps in the second one for a light accent picked in Appearance */
 }
 
 /* ---------- 4b. Other metal tones: only the metal and the lettering on it change ---------- */
 .theme-light.hf-metal-bright { --hf-face: #e9e8e5; --hf-face-2: #dfdeda; --hf-face-solid: #efeeeb; --hf-face-hi: #ffffff; --hf-groove: rgba(25, 23, 20, .28); }
 .theme-light.hf-metal-champagne { --hf-face: #ddd3bf; --hf-face-2: #d2c7b1; --hf-face-solid: #e2d9c7; --hf-face-hi: #f7f1e4; --hf-groove: rgba(44, 34, 16, .34); }
 .theme-light.hf-metal-steel { --hf-face: #c1c2c3; --hf-face-2: #b5b7b8; --hf-face-solid: #c8c9ca; --hf-face-hi: #e6e7e8; --hf-groove: rgba(18, 21, 25, .4); --hf-ink-2: #403e3a; --hf-ink-3: #474440; --hf-green-ink: #1f4d15; --hf-sheen: rgba(255, 255, 255, .24); }
-.theme-light.hf-metal-steel:not(.is-mobile .is-mobile) :is(.workspace-ribbon, .mod-sidedock) { --hf-accent-ink: var(--hf-own-ink-2, hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 20%))); --hf-green-ink: #1b4113; --text-accent: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); --tag-color: var(--hf-green-ink); }
+.theme-light.hf-metal-steel:not(.is-mobile .is-mobile) :is(.workspace-ribbon, .mod-sidedock) { --hf-accent-ink: var(--hf-own-ink-2, hsl(var(--hf-lamp-h), var(--hf-lamp-s), min(var(--hf-lamp-l), 20%))); --hf-green-ink: #1b4113; --text-accent: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); --tag-color: var(--hf-green-ink); }
 .theme-dark.hf-metal-bright { --hf-face: #484643; --hf-face-2: #3f3d3a; --hf-face-solid: #4c4a46; --hf-face-hi: #67645e; --hf-groove-hi: rgba(255, 255, 255, .1); --hf-ink-2: #cbc5ba; --hf-ink-3: #b9b3a8; }
-.theme-dark.hf-metal-bright:not(.is-mobile .is-mobile) :is(.workspace-ribbon, .mod-sidedock) { --hf-accent-ink: var(--hf-own-lit-2, hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 74%))); --text-accent: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); }
+.theme-dark.hf-metal-bright:not(.is-mobile .is-mobile) :is(.workspace-ribbon, .mod-sidedock) { --hf-accent-ink: var(--hf-own-lit-2, hsl(var(--hf-lamp-h), var(--hf-lamp-s), max(var(--hf-lamp-l), 74%))); --text-accent: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); }
 .theme-dark.hf-metal-champagne { --hf-face: #3d3629; --hf-face-2: #342e23; --hf-face-solid: #413a2c; --hf-face-hi: #5c5240; --hf-ink-2: #c2baaa; --hf-ink-3: #aaa292; }
 .theme-dark.hf-metal-steel { --hf-face: #262829; --hf-face-2: #202223; --hf-face-solid: #292b2c; --hf-face-hi: #404345; }
 .theme-dark.hf-metal-gunmetal { --hf-face: #1d1f20; --hf-face-2: #18191a; --hf-face-solid: #202223; --hf-face-hi: #36393b; }
@@ -177,7 +182,7 @@ body.hf-lamp-white { --hf-am: #c5dfb6; }
   --hf-face: var(--hf-panel); --hf-face-2: color-mix(in srgb, var(--hf-panel) 88%, #000); --hf-face-solid: var(--hf-panel); --hf-face-hi: var(--hf-panel-hi);
   --hf-groove: rgba(0, 0, 0, .62); --hf-groove-hi: rgba(255, 255, 255, .1);
   --hf-ink: #f1ede4; --hf-ink-2: #cfcac0; --hf-ink-3: #bdb7ac; --text-normal: #f1ede4; --text-muted: #cfcac0; --text-faint: #bdb7ac; --icon-color: #cfcac0; --icon-color-hover: #fff;
-  --hf-page: color-mix(in srgb, var(--hf-panel) 55%, #000); --hf-accent-ink: var(--hf-own-lit-2, hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 72%))); --hf-accent-ink-2: #fff; --hf-green-ink: var(--hf-am); --nav-item-color: #cfcac0; --nav-item-color-active: #fff; --nav-heading-color: #f1ede4; --nav-collapse-icon-color: #bdb7ac; --nav-collapse-icon-color-collapsed: #cfcac0;
+  --hf-page: color-mix(in srgb, var(--hf-panel) 55%, #000); --hf-accent-ink: var(--hf-own-lit-2, hsl(var(--hf-lamp-h), var(--hf-lamp-s), max(var(--hf-lamp-l), 72%))); --hf-accent-ink-2: #fff; --hf-green-ink: var(--hf-am); --nav-item-color: #cfcac0; --nav-item-color-active: #fff; --nav-heading-color: #f1ede4; --nav-collapse-icon-color: #bdb7ac; --nav-collapse-icon-color-collapsed: #cfcac0;
   --background-secondary: var(--hf-panel); --background-primary: var(--hf-panel); --background-primary-alt: rgba(0, 0, 0, .22); --nav-indentation-guide-color: rgba(255, 255, 255, .2); --pill-color: #f1ede4; --pill-background: rgba(255, 255, 255, .12);
   --metadata-label-text-color: #cfcac0; --search-result-background: transparent; --link-unresolved-color: #cfcac0; --color-base-30: rgba(255, 255, 255, .2);
 }
@@ -351,5 +356,5 @@ body { --hf-metal: var(--hf-face); }
   --pill-background: color-mix(in srgb, var(--hf-ink) 8%, transparent);
   --pill-border-color: transparent;
   --pill-border-color-hover: var(--hf-ink-3);
-  --interactive-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+  --interactive-accent-hsl: var(--hf-lamp-h), var(--hf-lamp-s), var(--hf-lamp-l);
 }

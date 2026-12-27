@@ -1,7 +1,7 @@
 /* ---------- 13. Side panes ---------- */
 /* text on bare metal needs a little more contrast than text on the page */
 .mod-sidedock, .modal.mod-sidebar-layout .vertical-tab-header, .community-modal-sidebar { --text-faint: var(--hf-ink-2); --nav-tag-color: var(--hf-ink-2); --setting-group-heading-color: var(--hf-ink-2); }
-.theme-light :is(.mod-sidedock, .modal.mod-sidebar-layout .vertical-tab-header) { --hf-accent-ink: var(--hf-own-ink-2, hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 24%))); --hf-green-ink: #26571a; --text-accent: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --nav-item-color-highlighted: var(--hf-accent-ink); --tag-color: var(--hf-green-ink); }
+.theme-light :is(.mod-sidedock, .modal.mod-sidebar-layout .vertical-tab-header) { --hf-accent-ink: var(--hf-own-ink-2, hsl(var(--hf-lamp-h), var(--hf-lamp-s), min(var(--hf-lamp-l), 24%))); --hf-green-ink: #26571a; --text-accent: var(--hf-accent-ink); --link-color: var(--hf-accent-ink); --icon-color-active: var(--hf-accent-ink); --nav-item-color-highlighted: var(--hf-accent-ink); --tag-color: var(--hf-green-ink); }
 .vertical-tab-header-group-title { color: var(--hf-ink-2); }
 .nav-files-container { padding-inline: 8px; }
 .nav-folder-title, .nav-folder > .tree-item-self { color: var(--hf-ink); font-weight: 600; }
@@ -26,7 +26,8 @@
 .menu-separator { border-color: rgba(255,255,255,.17); }
 .prompt { @glass; color: var(--hf-print); background-color: var(--hf-glass); border: 1px solid #000; border-radius: 3px; box-shadow: 0 0 0 5px var(--hf-face), 0 0 0 6px var(--hf-groove), inset 0 3px 8px #000, var(--shadow-l); }
 .theme-dark .prompt { box-shadow: 0 0 0 1px var(--hf-rim), 0 0 0 6px var(--hf-face), 0 0 0 7px #000, inset 0 3px 8px #000, var(--shadow-l); }
-.prompt-input, input.prompt-input { background: transparent; color: #fff; border: 0; border-bottom: 1px solid rgba(255,255,255,.2); border-radius: 0; font-size: 17px; caret-color: #fff; box-shadow: none !important; }
+.prompt-input, input.prompt-input { background: transparent; color: #fff; border: 0; border-bottom: 1px solid rgba(255,255,255,.2); border-radius: 0; font-size: 17px; caret-color: #fff; }
+.prompt-input:not(#hf) { box-shadow: none; }   /* #hf is no element: it only makes the rule count for more than those for other text fields */
 .prompt-instructions { border-top: 1px solid rgba(255,255,255,.14); color: var(--hf-print-2); }
 .suggestion-highlight { color: var(--hf-fm); font-weight: 600; }
 .suggestion-hotkey, .empty-state-hotkey, .menu-item-shortcut { font-family: var(--font-interface); letter-spacing: .02em; }
@@ -63,7 +64,7 @@ button:not(.clickable-icon, .mod-cta, .mod-warning, .mod-destructive, .copy-code
 button:not(.clickable-icon, .mod-cta, .mod-warning, .mod-destructive, .copy-code-button, .text-icon-button, [class*="nn-"], [class*="oz-"], .prompt-header-back, .modal-nav-action):hover, .dropdown:hover { background-color: var(--color-base-25); }
 button:not(.clickable-icon, .mod-warning, .copy-code-button, .text-icon-button, [class*="nn-"], [class*="oz-"], .prompt-header-back, .modal-nav-action):active { background-image: none; box-shadow: 0 0 0 1px var(--hf-groove), inset 0 2px 4px rgba(0,0,0,.3); }
 button.mod-cta { font-weight: 600; box-shadow: 0 0 0 1px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.28); }
-button:focus-visible:not(.clickable-icon), .dropdown:focus-visible { box-shadow: 0 0 0 1px var(--hf-page), 0 0 0 3px var(--background-modifier-border-focus) !important; }
+button:focus-visible:not(.clickable-icon, #hf), .dropdown:focus-visible:not(#hf) { box-shadow: 0 0 0 1px var(--hf-page), 0 0 0 3px var(--background-modifier-border-focus); }
 input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"], [type="date"], [type="datetime-local"]):not(.prompt-input, .metadata-input, .metadata-property-key-input), textarea:not(.metadata-input-longtext) { background: var(--background-modifier-form-field); border: 1px solid var(--hf-groove); box-shadow: inset 0 1px 2px rgba(0,0,0,.16); }
 
 /* toggle: the power lever. A black slot, a metal tip, and the ring in the tip lights when it is on */

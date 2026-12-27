@@ -46,13 +46,12 @@ body.hf-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary svg { filter: d
 body.mod-macos.is-hidden-frameless.hf-sides-wide.show-ribbon:not(.is-mobile, .is-fullscreen) > .app-container::before { top: var(--header-height); }
 
 /* black control panel along the bottom, under every column */
-body:not(.is-mobile):has(> .app-container > .status-bar) > .app-container { --hf-foot: var(--hf-plinth); }
+body:not(.is-mobile, .is-popout-window, .is-popout-modal, .is-sidebar-web-view) > .app-container { --hf-foot: var(--hf-plinth); }
 body:not(.is-mobile) > .app-container > .horizontal-main-container > .workspace::after {
   content: ""; position: absolute; inset-inline: 0; bottom: 0; height: var(--hf-foot, 0px); z-index: 0; pointer-events: none;
   background: var(--hf-black); box-shadow: var(--hf-foot-line), var(--hf-foot-shade);
 }
 body:not(.is-mobile) .workspace > :is(.workspace-ribbon, .mod-root, .mod-right-split) { padding-bottom: var(--hf-foot, 0px); }
-body:not(.is-mobile) .workspace > .mod-left-split:not(:has(> .workspace-sidedock-vault-profile)) { padding-bottom: var(--hf-foot, 0px); }
 
 body:not(.is-mobile) .status-bar {
   position: absolute; inset-inline: var(--hf-pad-l) var(--hf-wood-r); bottom: 0; height: var(--hf-plinth); width: auto;
@@ -72,7 +71,6 @@ body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vaul
   height: var(--hf-plinth); min-height: var(--hf-plinth); box-sizing: border-box; padding: 0 8px; margin: 0; border: 0; overflow: hidden;
   background: transparent; align-items: center; flex: 0 0 auto;
 }
-body:not(.is-mobile):not(:has(> .app-container > .status-bar)) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile { background: var(--hf-black); }
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher { min-width: 0; padding: 5px 6px; border-radius: 2px; }
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-name { font-stretch: 118%; font-weight: 500; font-size: 12px; letter-spacing: .03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-actions { flex: 0 0 auto; padding-inline-start: 8px; border-inline-start: 1px solid rgba(255,255,255,.28); }
@@ -102,9 +100,8 @@ body:not(.is-mobile) .workspace-ribbon.mod-primary::before { background: linear-
 body.hf-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary, body.hf-sides-wide:not(.is-mobile) .workspace-ribbon.mod-primary::before { background: none; }
 .side-dock-actions { gap: 2px; }
 /* vault, help and settings that a plugin put in the ribbon: Obsidian shows the same three at the foot of the open left sidebar */
-body:not(.is-mobile, .hf-keep-doubles, .hider-vault) .workspace:has(> .mod-left-split:not(.is-sidedock-collapsed) > .workspace-sidedock-vault-profile) > .workspace-ribbon.mod-primary > :not(.side-dock-actions, .sidebar-toggle-button):is(.clickable-icon, .side-dock-ribbon-action, .workspace-drawer-vault-switcher, .workspace-drawer-vault-actions):has(svg:is(.lucide-chevrons-up-down, .lucide-help-circle, .lucide-circle-help, .lucide-circle-question-mark, .help, .vault, .lucide-vault, .lucide-settings)),
-body:not(.is-mobile, .hf-keep-doubles, .hider-vault) .workspace:has(> .mod-left-split:not(.is-sidedock-collapsed) > .workspace-sidedock-vault-profile) > .workspace-ribbon.mod-primary > :not(.side-dock-actions, .sidebar-toggle-button) :is(.clickable-icon, .side-dock-ribbon-action, .workspace-drawer-vault-switcher):has(> svg:is(.lucide-chevrons-up-down, .lucide-help-circle, .lucide-circle-help, .lucide-circle-question-mark, .help, .vault, .lucide-vault, .lucide-settings), > * > svg.lucide-chevrons-up-down),
-body:not(.is-mobile, .hf-keep-doubles, .hider-vault) .workspace:has(> .mod-left-split:not(.is-sidedock-collapsed) > .workspace-sidedock-vault-profile) > .workspace-ribbon.mod-primary > .side-dock-actions > .side-dock-ribbon-action:is(:has(> svg.lucide-chevrons-up-down), [aria-label="Settings" i], [aria-label="Open settings" i], [aria-label="Help" i], [aria-label="Open help" i]) { display: none; }
+body:not(.is-mobile, .hf-keep-doubles, .hider-vault) .workspace.is-left-sidedock-open > .workspace-ribbon.mod-primary :is(.clickable-icon, .side-dock-ribbon-action, .workspace-drawer-vault-switcher, .workspace-drawer-vault-actions):has(> svg:is(.lucide-chevrons-up-down, :is(.lucide-help-circle, .lucide-circle-help, .lucide-circle-question-mark, .help, .vault, .lucide-vault, .lucide-settings):not(.side-dock-actions *)), > * > svg:is(.lucide-chevrons-up-down, :is(.lucide-help-circle, .lucide-circle-help, .lucide-circle-question-mark, .help, .vault, .lucide-vault, .lucide-settings):not(.side-dock-actions *))),
+body:not(.is-mobile, .hf-keep-doubles, .hider-vault) .workspace.is-left-sidedock-open > .workspace-ribbon.mod-primary > .side-dock-actions > .side-dock-ribbon-action:is([aria-label="Settings" i], [aria-label="Open settings" i], [aria-label="Help" i], [aria-label="Open help" i]) { display: none; }
 
 body.mod-macos.is-hidden-frameless:not(.is-fullscreen) .workspace-ribbon.mod-primary::before { background: none; }
 
@@ -152,12 +149,10 @@ body.hf-no-ticks .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspa
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title { text-shadow: 0 0 9px color-mix(in srgb, var(--hf-band) calc(var(--hf-on) * 55%), transparent); }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active { background: radial-gradient(ellipse 70% 120% at 40% 60%, color-mix(in srgb, var(--hf-band) calc(var(--hf-on) * 17%), transparent), transparent 100%); }
 /* the pointer: a white hairline at the station you are tuned to */
-.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after { display: none; }
-.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before {
-  left: 5px; top: 0; bottom: 0; width: 2px; height: auto; border-radius: 0; clip-path: none; box-shadow: none; background: transparent;
-}
-.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active::before { background: rgba(255,255,255,.5); box-shadow: none; }
-.workspace .mod-root .workspace-tabs.mod-active:not(.mod-stacked) .workspace-tab-header.is-active::before { background: #fff; box-shadow: 0 0 5px rgba(255,255,255,.35); }
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before, .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after { display: none; }
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: transparent; }
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner::before { background: rgba(255,255,255,.5); }
+.workspace .mod-root .workspace-tabs.mod-active:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner::before { background: #fff; box-shadow: 0 0 5px rgba(255,255,255,.35); }
 .workspace .mod-root .workspace-tab-header-inner-close-button { padding: 1px; border-radius: 2px; }
 .mod-root .workspace-tab-header.is-being-dragged, .workspace-tab-header.is-being-dragged { opacity: .55; }
 .drag-ghost { background: var(--hf-black); color: var(--hf-print); border-radius: 2px; }

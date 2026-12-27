@@ -12,16 +12,23 @@ Your tabs are stations on a tuning scale, with a white pointer at the open one. 
 
 You need Obsidian 1.16 or later.
 
-1. Download `hifi-1.3.0.zip` from the [latest release](https://github.com/CDevlyn/obsidian-hifi/releases/latest).
-2. In Obsidian, open **Settings > Appearance** and press the folder button beside **Themes**. Your vault's themes folder opens.
-3. Unzip the file there, so that you have a `HiFi` folder with `theme.css` and `manifest.json` in it.
-4. Press the reload button beside the folder button, then pick **HiFi** from the list.
+1. In Obsidian, open **Settings > Appearance** and press **Manage** beside **Themes**.
+2. Search for **HiFi**, open it, and press **Install and use**.
+
+HiFi is also [listed in Obsidian's directory](https://community.obsidian.md/themes/hifi), with a button that opens it in the app.
 
 For the options below, also install the [Style Settings](https://github.com/community-archive/obsidian-style-settings) plugin.
 
+### Install by hand
+
+1. Press the folder button beside **Themes** in **Settings > Appearance**. Your vault's themes folder opens.
+2. Make a folder named `HiFi` in it.
+3. Download `theme.css` and `manifest.json` from the [latest release](https://github.com/CDevlyn/obsidian-hifi/releases/latest) and put both in that folder.
+4. Press the reload button beside the folder button, then pick **HiFi** from the list.
+
 ## Options
 
-- **Dial lamp:** always on, always off, or following your computer's clock. Following the clock needs [HiFi Companion](https://github.com/CDevlyn/obsidian-hifi-companion).
+- **Dial lamp:** always on, always off, or following your computer's clock. Following the clock needs the [HiFi Companion](https://community.obsidian.md/plugins/hifi-companion) plugin.
 - **Dial lamp color:** warm, green, white or your own. It is also the accent color. HiFi doesn't use the accent color from Obsidian's Appearance settings.
 - **Finish:** what the two sides are made of. There are eight woods, three paints, aluminum, Bakelite, ivory plastic, smoked glass, and a color of your own.
 - **Sides:** slim, wide or none.
@@ -35,7 +42,7 @@ For the options below, also install the [Style Settings](https://github.com/comm
 
 ## A new tab page to match
 
-[HiFi Companion](https://github.com/CDevlyn/obsidian-hifi-companion) is a separate plugin. It fills the new tab page with a large tuning dial, small dials, a meter, faders, lamps and switches. HiFi works without it.
+[HiFi Companion](https://github.com/CDevlyn/obsidian-hifi-companion) is a separate plugin, also in Obsidian's directory. It fills the new tab page with a large tuning dial, small dials, a meter, faders, lamps and switches. HiFi works without it.
 
 ## Good to know
 

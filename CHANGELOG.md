@@ -2,6 +2,10 @@
 
 Dates are in UTC.
 
+## 1.3.1 (2026-12-27)
+
+- Simpler code, with fewer forced settings and lighter selectors, as Obsidian's theme review recommends. The look is the same.
+
 ## 1.3.0 (2026-12-26)
 
 - New Dial lamp setting: Always on, Always off or Follow system clock. The lamp now lights in light mode too, unless you turn it off. The old Dial lamp setting is now called Dial lamp color.
